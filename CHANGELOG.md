@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.3 Compact application buttons
+
+- Allow application buttons to shrink to a single grid cell. The caption hides automatically at1x1, the logo fits the tile and stays centered. Enlarging restores the stored caption preference.
+- Match size validation and rendering on Windows and Android.
+
+
 ## 0.6.2 Android mixer sliders
 
 - Mixer widget now uses vertical sliders like the master volume widget, with the app icon under each slider (the master volume column is removed; use the Master volume widget) and a horizontal scroll when columns do not fit. Slider colour is the dominant hue of the app icon at full saturation. Names are shown only for apps without an icon (cut to 10 characters plus "..."). Tap the icon to mute.

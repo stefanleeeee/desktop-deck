@@ -230,9 +230,10 @@ public sealed class PreviewPainter : IDisposable {
                     }
                     Text(g, sessions.Count == 0 ? "Приложения появятся, когда воспроизведут звук" : $"‹     1 / {Math.Max(1, (sessions.Count + pageSize - 1) / pageSize)}     ›", 12, Gray, new(b.X + 12, b.Bottom - 24, b.Width - 24, 22));
                 } else {
-                    float cx = b.X + b.Width / 2, cy = b.Y + b.Height * .36f;
+                    float cx = b.X + b.Width / 2, cy = b.Y + b.Height * ActionButtonLayout.CenterFraction(w);
+                    float iconSize = ActionButtonLayout.IconSize(w, b.Width, b.Height);
                     using (var circle = new SolidBrush(Color.FromArgb(40, 40, 40)))
-                        g.FillEllipse(circle, cx - 26, cy - 26, 52, 52);
+                        g.FillEllipse(circle, cx - iconSize / 2 - 2, cy - iconSize / 2 - 2, iconSize + 4, iconSize + 4);
                     if (w.IconId.Length > 0 && config.Icons.TryGetValue(w.IconId, out var data)) {
                         if (!images.TryGetValue(w.IconId, out var image)) {
                             if (images.Count >= 64) {
@@ -245,10 +246,10 @@ public sealed class PreviewPainter : IDisposable {
                             image = new Bitmap(source);
                             images[w.IconId] = image;
                         }
-                        g.DrawImage(image, cx - 24, cy - 24, 48, 48);
+                        g.DrawImage(image, cx - iconSize / 2, cy - iconSize / 2, iconSize, iconSize);
                     } else
                         Symbol(g, cx, cy, w.Type == "action_button" ? w.BuiltinIcon : w.Type, w.Label, accent);
-                    if (w.ShowLabel)
+                    if (ActionButtonLayout.ShowLabel(w))
                         Text(g, w.Label, 17, White, new(b.X + 6, b.Y + b.Height * .57f, b.Width - 12, b.Height * .23f));
                     string sub = w.Type switch {
                         "game_mode" => BoolText(values, "gameMode"),

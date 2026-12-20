@@ -97,9 +97,10 @@ final class ConfigValidator {
                     minWidth = 96;
                     minHeight = 64;
                 } else if (type.equals("action_button")) {
+                    boolean compact = ActionButtonLayout.compact(type, cw, rh);
                     boolean shown = w.optBoolean("showLabel", true);
-                    minWidth = shown ? 72 : 56;
-                    minHeight = shown ? 96 : 56;
+                    minWidth = compact ? ActionButtonLayout.COMPACT_MINIMUM : shown ? 72 : 56;
+                    minHeight = compact ? ActionButtonLayout.COMPACT_MINIMUM : shown ? 96 : 56;
                 }
                 if (cw * 1248.0 / columns - 12 < minWidth || rh * 692.0 / rows - 12 < minHeight)
                     throw new IOException("Widget too small for rendering");

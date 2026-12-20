@@ -13,7 +13,7 @@ public static class WidgetRules {
         "audio_mixer" => (280, 240),
         "label" => (48, 24),
         "clock" => (96, 64),
-        "action_button" => w.ShowLabel ? (72, 96) : (56, 56),
+        "action_button" => ActionButtonLayout.Minimum(w),
         _ => (96, 100)
     };
     public static void ValidateMinimum(DeckScreen screen, Widget w) {

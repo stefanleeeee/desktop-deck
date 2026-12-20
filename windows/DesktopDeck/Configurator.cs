@@ -228,7 +228,7 @@ public sealed partial class Configurator : Form {
                 Action("Выбрать приложение / ярлык…", () => ChooseApplicationFor(w));
                 Action("Выбрать другое действие…", ChooseAction);
                 Action("Сменить иконку…", ChooseIcon);
-                var show = new CheckBox { Text = "Показывать название", Checked = w.ShowLabel, AutoSize = true };
+                var show = new CheckBox { Text = ActionButtonLayout.LabelOption(w), Checked = w.ShowLabel, AutoSize = true };
                 show.CheckedChanged += (_, _) => { bool old = w.ShowLabel; w.ShowLabel = show.Checked; try { WidgetRules.ValidateMinimum(screen, w); Changed(); preview.Invalidate(); } catch (InvalidDataException) { w.ShowLabel = old; show.Checked = old; result.Text = "Сначала увеличь размер кнопки"; } };
                 editor.Controls.Add(show);
             }

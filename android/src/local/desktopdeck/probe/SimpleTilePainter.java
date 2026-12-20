@@ -60,18 +60,19 @@ final class SimpleTilePainter {
             symbol = t.device.battery < 0 ? "—" : t.device.battery + "%";
             sub = t.device.charging ? "Charging" : "Battery";
         }
-        float cy = h * .36f;
+        float cy = h * ActionButtonLayout.centerFraction(t.type, t.cw, t.rh, t.showLabel);
+        float iconSize = ActionButtonLayout.iconSize(t.type, w, h);
         t.p.setColor(Color.rgb(40, 40, 40));
-        c.drawCircle(w / 2, cy, 26, t.p);
+        c.drawCircle(w / 2, cy, iconSize / 2 + 2, t.p);
         if (t.icon != null) {
-            t.rect.set(w / 2 - 24, cy - 24, w / 2 + 24, cy + 24);
+            t.rect.set(w / 2 - iconSize / 2, cy - iconSize / 2, w / 2 + iconSize / 2, cy + iconSize / 2);
             c.drawBitmap(t.icon, null, t.rect, t.p);
         } else if (t.type.equals("action_button")) {
             SymbolPainter.draw(c, t.p, t.rect, t.label, w / 2, cy, t.builtin, t.accent);
         } else {
             t.text(c, symbol, w / 2, cy + 7, 18, t.accent, Paint.Align.CENTER);
         }
-        if (t.showLabel) {
+        if (ActionButtonLayout.showLabel(t.type, t.cw, t.rh, t.showLabel)) {
             t.text(c, t.label, w / 2, h * .68f, 17, white, Paint.Align.CENTER);
         }
         if (!sub.equals("")) {
