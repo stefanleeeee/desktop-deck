@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.4 Compact mixer columns
+
+- Reduce mixer column width to70% of a layout cell, with a44dp minimum touch width. Keep existing swipe, volume and mute gestures.
+- Match Windows preview to the Android vertical-slider mixer, including icons, output header and overflow indicator.
+
+
 ## 0.6.3 Compact application buttons
 
 - Allow application buttons to shrink to a single grid cell. The caption hides automatically at1x1, the logo fits the tile and stays centered. Enlarging restores the stored caption preference.

@@ -5,7 +5,7 @@ using System.Globalization;
 namespace DesktopDeck;
 
 /// <summary>Code-native preview renderer; also renders into a bitmap without any window or input.</summary>
-public sealed class PreviewPainter : IDisposable {
+public sealed partial class PreviewPainter : IDisposable {
     static readonly Color Background = Color.FromArgb(9, 9, 9), Surface = Color.FromArgb(23, 23, 23), White = Color.FromArgb(242, 242, 242), Gray = Color.FromArgb(153, 153, 153);
     readonly Dictionary<string, Bitmap> images = [];
     readonly Dictionary<float, Font> fonts = [];
@@ -182,53 +182,7 @@ public sealed class PreviewPainter : IDisposable {
                 else if (w.Type == "label")
                     Text(g, w.Label, 22, White, b);
                 else if (w.Type == "audio_mixer") {
-                    Text(g, w.Label, 18, White, new(b.X + 16, b.Y + 3, b.Width - 32, 30), StringAlignment.Near);
-                    var sessions = Sessions(values);
-                    int pageSize = MixerLayout.PageSize(b.Height), shown = Math.Min(sessions.Count, pageSize);
-                    float rowHeight = MixerLayout.RowHeight(b.Height, shown);
-                    for (int row = 0; row <= shown; row++) {
-                        var session = row == 0 ? null : sessions[row - 1];
-                        float y = b.Y + 36 + row * rowHeight, cx = b.X + 27, cy = y + rowHeight * .67f;
-                        string name = session?.Name ?? "Общая громкость";
-                        double amount = session?.Volume ?? Number(values, "volume") ?? 0;
-                        bool muted = session?.Muted ?? (values.GetValueOrDefault("muted") is true);
-                        string? data = null;
-                        if (session != null && session.IconId.Length > 0) {
-                            config.Icons.TryGetValue(session.IconId, out data);
-                            data ??= assetSource?.Invoke(session.IconId);
-                        }
-                        if (data != null) {
-                            if (!images.TryGetValue(session!.IconId, out var image)) {
-                                if (images.Count >= 64) {
-                                    var old = images.Keys.First();
-                                    images[old].Dispose();
-                                    images.Remove(old);
-                                }
-                                using var input = new MemoryStream(Convert.FromBase64String(data));
-                                using var source = Image.FromStream(input);
-                                image = new Bitmap(source);
-                                images[session.IconId] = image;
-                            }
-                            g.DrawImage(image, cx - 12, cy - 12, 24, 24);
-                        } else
-                            Symbol(g, cx, cy, row == 0 ? "speaker" : "app", name, muted ? Gray : White);
-                        if (muted) {
-                            using var pen = new Pen(Color.FromArgb(248, 113, 113), 3);
-                            g.DrawLine(pen, cx - 15, cy + 15, cx + 15, cy - 15);
-                        }
-                        Text(g, name, 13, White, new(b.X + 54, y - 1, b.Width - 114, 18), StringAlignment.Near);
-                        Text(g, $"{amount:F0}%", 12, Gray, new(b.Right - 59, y - 1, 44, 18), StringAlignment.Far);
-                        float left = b.X + 54, right = b.Right - 20, trackY = y + rowHeight * .67f;
-                        Fill(g, new(left, trackY - 2, right - left, 4), Color.FromArgb(110, 110, 110), 2);
-                        float thumb = left + (right - left) * (float)Math.Clamp(amount / 100, 0, 1);
-                        if (thumb > left)
-                            Fill(g, new(left, trackY - 2, thumb - left, 4), accent, 2);
-                        using var outer = new SolidBrush(Color.FromArgb(75, 75, 75));
-                        using var inner = new SolidBrush(muted ? Gray : accent);
-                        g.FillEllipse(outer, thumb - 9, trackY - 9, 18, 18);
-                        g.FillEllipse(inner, thumb - 4, trackY - 4, 8, 8);
-                    }
-                    Text(g, sessions.Count == 0 ? "Приложения появятся, когда воспроизведут звук" : $"‹     1 / {Math.Max(1, (sessions.Count + pageSize - 1) / pageSize)}     ›", 12, Gray, new(b.X + 12, b.Bottom - 24, b.Width - 24, 22));
+                    DrawMixer(g, b, w, config, values, accent, assetSource);
                 } else {
                     float cx = b.X + b.Width / 2, cy = b.Y + b.Height * ActionButtonLayout.CenterFraction(w);
                     float iconSize = ActionButtonLayout.IconSize(w, b.Width, b.Height);

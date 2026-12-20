@@ -28,7 +28,7 @@ final class MixerLayout {
     }
 
     float columnWidth() {
-        return cellWidth;
+        return Math.max(44 * density, cellWidth * .7f);
     }
 
     float contentWidth() {

@@ -46,10 +46,12 @@ public final class MixerTests {
     private static void layoutScrollsOnlyWhenNeeded() {
         MixerLayout few = new MixerLayout(600, 300, 1, 100, 3);
         check("few columns do not scroll", few.maxScroll() == 0);
-        MixerLayout many = new MixerLayout(600, 300, 1, 80, 10);
-        check("many columns scroll", many.maxScroll() == 10 * 80 - 600);
+        MixerLayout many = new MixerLayout(600, 300, 1, 80, 14);
+        check("many columns scroll", many.maxScroll() == 14 * 56 - 600);
+        check("column uses seventy percent", many.columnWidth() == 56);
+        check("touch target stays usable", new MixerLayout(400, 300, 1, 40, 8).columnWidth() == 44);
         check("scroll is clamped", many.clamp(9999) == many.maxScroll() && many.clamp(-5) == 0);
-        check("column at x", many.columnAt(85, 0) == 1 && many.columnAt(5, 80) == 1);
+        check("column at x", many.columnAt(85, 0) == 1 && many.columnAt(5, 56) == 1);
     }
 
     private static void layoutHitTesting() {
