@@ -1,7 +1,7 @@
 namespace DesktopDeck;
 
 internal static class NotesEditor {
-    public static void Add(Control parent, Widget widget, Action changed) {
+    public static void Add(Control parent, Widget widget, Action changed, EditorPalette? palette = null) {
         if (widget.Type != NotesContract.Type && widget.Type != FeatureContract.Checklist) {
             return;
         }
@@ -34,7 +34,8 @@ internal static class NotesEditor {
         };
         UpdateCount();
         parent.Controls.Add(hint);
-        parent.Controls.Add(input);
+        if (palette == null) { parent.Controls.Add(input); }
+        else { parent.Controls.Add(new EditorInputFrame(palette, input, 260, 230)); }
         parent.Controls.Add(count);
     }
 }

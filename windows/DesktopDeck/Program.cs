@@ -4,6 +4,10 @@ static class Program {
     [STAThread]
     static void Main(string[] args) {
         ApplicationConfiguration.Initialize();
+        if (args.Length == 5 && args[0] == "--render-editor") {
+            EditorSnapshot.Render(args[1], args[2], int.Parse(args[3]), int.Parse(args[4]));
+            return;
+        }
         if (args.Contains("--export-default")) {
             File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "default-config.json"), System.Text.Json.JsonSerializer.Serialize(DeckConfig.Defaults(), DeckConfig.Json));
             return;

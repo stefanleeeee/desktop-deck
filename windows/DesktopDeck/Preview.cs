@@ -1,6 +1,8 @@
 namespace DesktopDeck;
 
-sealed class Preview : Control {
+sealed partial class Preview : Control {
+    public bool ShowGrid;
+    public Color SelectionAccent = Color.FromArgb(255, 150, 63);
     public DeckScreen? Screen;
     public Widget? Selected;
     public int LastColumn, LastRow;
@@ -29,12 +31,8 @@ sealed class Preview : Control {
         var config = ConfigSource?.Invoke();
         if (Screen == null || config == null)
             return;
-        painter.Draw(e.Graphics, Area, config, Screen, StateSource?.Invoke() ?? new Dictionary<string, object?>(), ConnectionSource?.Invoke() ?? false, Selected, assetSource: AssetSource);
-        if (Selected != null) {
-            var r = ResizeHandle();
-            using var brush = new SolidBrush(Color.FromArgb(192, 132, 252));
-            e.Graphics.FillRectangle(brush, r);
-        }
+        painter.Draw(e.Graphics, Area, config, Screen, StateSource?.Invoke() ?? new Dictionary<string, object?>(), ConnectionSource?.Invoke() ?? false, selected: null, showGrid: ShowGrid, assetSource: AssetSource);
+        DrawEditorSelection(e.Graphics);
     }
     RectangleF ResizeHandle() {
         if (Screen == null || Selected == null)

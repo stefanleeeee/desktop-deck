@@ -41,7 +41,7 @@ public sealed partial class DeckRuntime : IDisposable {
     public bool IsConnected => Volatile.Read(ref connectedFlag) != 0;
     public ConfigStore Store => store;
     public string? Asset(string id) => assets.TryGet(id, out var value) ? value : null;
-    public DeckRuntime(ConfigStore store) {
+    public DeckRuntime(ConfigStore store, bool startTransport = true) {
         audioSessions = new AudioSessions(assets);
         DiagnosticLog.Write("application.start", "0.6.0");
         this.store = store;
@@ -49,7 +49,7 @@ public sealed partial class DeckRuntime : IDisposable {
         config.MigrateCompactWidgets();
         activeScreen = config.DefaultScreenId;
         store.Save(config);
-        runner = Task.Run(RunAsync);
+        runner = startTransport ? Task.Run(RunAsync) : Task.CompletedTask;
     }
     void SetStatus(string status) {
         DiagnosticLog.Write("connection", status.StartsWith("Ожидание USB") ? "waiting" : "status changed");

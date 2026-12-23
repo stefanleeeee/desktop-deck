@@ -228,7 +228,7 @@ public sealed class DeckConfig {
     }
 
 }
-public sealed class DeckSettings {
+public sealed partial class DeckSettings {
     [Description("usb_adb — планшет по ADB; wifi — планшет по сети (TCP); serial — физический контроллер по UART/COM")] public string ConnectionKind { get; set; } = "usb_adb";
     [Description("IP-адрес или имя планшета для подключения по Wi-Fi")] public string Host { get; set; } = "";
     public int TcpPort { get; set; } = 8765;
@@ -251,6 +251,7 @@ public sealed class DeckSettings {
     public string GpuAdapterId { get; set; } = "";
     public string GpuAdapterName { get; set; } = "";
     public void Validate() {
+        EditorPalette.Validate(EditorAccent);
         if (ConnectionKind is not ("usb_adb" or "serial" or "wifi") || !Regex.IsMatch(ComPort, "^COM[1-9][0-9]{0,3}$") || BaudRate is < 9600 or > 2000000)
             throw new InvalidDataException("Неверный COM-порт/скорость/тип подключения");
         if (Host.Length > 255 || TcpPort is < 1 or > 65535)

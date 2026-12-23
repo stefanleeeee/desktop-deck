@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0 Desktop creator shell
+
+- Redesign the Windows configurator around the existing tablet preview: searchable grouped sidebar, screen tabs, tablet frame, persistent property inspector and Apply action.
+- Add an orange default editor accent and a settings color picker with presets/custom colors. The preference persists with the profile; widget colors and tablet payloads remain unchanged.
+- Keep application shortcuts, all widget types, resize/move, undo/redo, profiles, drafts, import/export, connection/GPU settings and diagnostics reachable. Advanced properties remain available.
+- Add preview fit/zoom/scroll and a grid toggle. Selection outlines use the editor accent without altering widget rendering.
+- Preserve Android and widget renderers. Android0.6.5 remains compatible; no tablet update required.
+- Tag v0.6.5-before-redesign preserves the previous release. Hidden offscreen editor snapshots are available for visual review without starting a transport.
+
 ## 0.6.5 Compact controls and power buttons
 
 - New application buttons are created at1x1, so the last free cell can be filled without resizing first.

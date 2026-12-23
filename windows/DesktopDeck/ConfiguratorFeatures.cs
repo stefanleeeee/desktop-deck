@@ -6,19 +6,8 @@ public sealed partial class Configurator {
     Button? redoFeature;
     ProfileManager? editorProfiles;
 
-    void InitializeFeatures(TableLayoutPanel outer) {
+    void InitializeFeatures() {
         history.Record(draft);
-        var header = new Panel { Dock = DockStyle.Fill };
-        var tools = new FlowLayoutPanel { Dock = DockStyle.Right, Width = 410, WrapContents = false };
-        undoFeature = Button(FeatureText.Undo, () => MoveHistory(-1));
-        redoFeature = Button(FeatureText.Redo, () => MoveHistory(1));
-        tools.Controls.Add(undoFeature);
-        tools.Controls.Add(redoFeature);
-        tools.Controls.Add(Button(FeatureText.Profiles, ManageProfiles));
-        outer.Controls.Remove(status);
-        header.Controls.Add(status);
-        header.Controls.Add(tools);
-        outer.Controls.Add(header, 0, 0);
         KeyDown += HistoryKey;
         MarkEditorOpen();
         RefreshHistoryButtons();
@@ -93,6 +82,7 @@ public sealed partial class Configurator {
             }
             var manager = await Task.Run(() => runtime.Profiles);
             using var dialog = new ProfilesDialog(runtime);
+            ApplyTheme(dialog);
             dialog.ShowDialog(this);
             draft = runtime.Config.Clone();
             history.Reset(draft);
@@ -113,6 +103,7 @@ public sealed partial class Configurator {
             }
             Place(widget);
         });
+        ApplyTheme(dialog);
         dialog.ShowDialog(this);
     }
     void DisposeFeatures() {
