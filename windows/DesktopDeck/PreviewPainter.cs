@@ -183,6 +183,8 @@ public sealed partial class PreviewPainter : IDisposable {
                     Text(g, w.Label, 22, White, b);
                 else if (w.Type == "audio_mixer") {
                     DrawMixer(g, b, w, config, values, accent, assetSource);
+                } else if (PowerContract.IsControl(w.Type)) {
+                    ControlPreview.Draw(g, b, w, values, accent);
                 } else {
                     float cx = b.X + b.Width / 2, cy = b.Y + b.Height * ActionButtonLayout.CenterFraction(w);
                     float iconSize = ActionButtonLayout.IconSize(w, b.Width, b.Height);

@@ -1,0 +1,43 @@
+using System.Drawing.Drawing2D;
+
+namespace DesktopDeck;
+
+internal static class ControlIconPainter {
+    public static void Draw(Graphics graphics, string type, float x, float y, float size, Color color, bool muted) {
+        var saved = graphics.Save();
+        try {
+            graphics.TranslateTransform(x, y);
+            graphics.ScaleTransform(size / 32, size / 32);
+            using var pen = new Pen(color, 2) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round };
+            if (type == PowerContract.Mute) {
+                graphics.DrawArc(pen, -11, -12, 22, 24, 180, 180);
+                using var left = PreviewPainter.Round(new(-13, -1, 6, 13), 3);
+                using var right = PreviewPainter.Round(new(7, -1, 6, 13), 3);
+                graphics.DrawPath(pen, left);
+                graphics.DrawPath(pen, right);
+            } else if (type == PowerContract.Microphone) {
+                using var capsule = PreviewPainter.Round(new(-5, -13, 10, 20), 5);
+                graphics.DrawPath(pen, capsule);
+                graphics.DrawArc(pen, -10, -9, 20, 20, 0, 180);
+                graphics.DrawLine(pen, 0, 11, 0, 15);
+                graphics.DrawLine(pen, -5, 15, 5, 15);
+            } else if (type == PowerContract.Shutdown) {
+                graphics.DrawArc(pen, -12, -12, 24, 24, -55, 290);
+                graphics.DrawLine(pen, 0, -15, 0, -2);
+            } else if (type == PowerContract.Sleep) {
+                using var moon = new GraphicsPath();
+                moon.AddBezier(5, -13, -13, -12, -15, 12, 2, 13);
+                moon.AddBezier(2, 13, 9, 13, 14, 9, 14, 4);
+                moon.AddBezier(14, 4, -1, 6, -3, -4, 5, -13);
+                moon.CloseFigure();
+                graphics.DrawPath(pen, moon);
+            }
+            if (muted) {
+                using var slash = new Pen(Color.FromArgb(248, 113, 113), 2.5f) { StartCap = LineCap.Round, EndCap = LineCap.Round };
+                graphics.DrawLine(slash, -13, 13, 13, -13);
+            }
+        } finally {
+            graphics.Restore(saved);
+        }
+    }
+}

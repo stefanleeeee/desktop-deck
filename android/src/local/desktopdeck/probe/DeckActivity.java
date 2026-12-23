@@ -275,6 +275,9 @@ public final class DeckActivity extends Activity implements TcpDeckTransport.Lis
                 new Runnable() {
                     public void run() {
                         commands.acknowledge(key);
+                        if (ok) {
+                            PowerActions.onAck(tiles, changes);
+                        }
                         if (!ok) {
                             Toast.makeText(DeckActivity.this, error, Toast.LENGTH_LONG).show();
                         } else if (control.applyAck(changes, ackRevision)) {
@@ -295,6 +298,7 @@ public final class DeckActivity extends Activity implements TcpDeckTransport.Lis
         ui.post(
                 new Runnable() {
                     public void run() {
+                        PowerActions.closeAll(tiles);
                         control.clearValues();
                         commands.clearPending();
                         repaint();

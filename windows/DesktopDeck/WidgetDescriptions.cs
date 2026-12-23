@@ -2,6 +2,8 @@ namespace DesktopDeck;
 
 internal static class WidgetDescriptions {
     public static string For(string type) => type switch {
+        PowerContract.Shutdown => "Завершить работу компьютера. На планшете потребуется отдельное подтверждение.",
+        PowerContract.Sleep => "Перевести компьютер в спящий режим. Кнопка помещается в одну клетку.",
         NotesContract.Type => "Любой текст с компьютера. Сохраняет строки, длинный текст можно прокручивать.",
         FeatureContract.Checklist => "Каждая строка — дело. Отмечай выполненное на планшете; галочки сохраняются.",
         "audio_mixer" => "Громкость Windows и приложений. Нажми заголовок на планшете для выбора аудиовыхода.",

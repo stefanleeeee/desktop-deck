@@ -96,7 +96,7 @@ final class ConfigValidator {
                 } else if (type.equals("clock")) {
                     minWidth = 96;
                     minHeight = 64;
-                } else if (type.equals("action_button")) {
+                } else if (type.equals("action_button") || PowerContract.isControl(type)) {
                     boolean compact = ActionButtonLayout.compact(type, cw, rh);
                     boolean shown = w.optBoolean("showLabel", true);
                     minWidth = compact ? ActionButtonLayout.COMPACT_MINIMUM : shown ? 72 : 56;

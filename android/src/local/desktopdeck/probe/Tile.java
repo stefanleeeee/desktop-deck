@@ -13,6 +13,7 @@ import java.util.*;
 
 /** Single deck widget view: draws one tile and turns touches into commands via the host. */
 final class Tile extends View {
+    final PowerActions power;
     final ChecklistPainter checklist;
     final NotesPainter notes;
     final TileHost host;
@@ -26,6 +27,9 @@ final class Tile extends View {
     final MixerState mixer = new MixerState();
 
     void recycle() {
+        if (power != null) {
+            power.close();
+        }
         if (icon != null && !icon.isRecycled()) icon.recycle();
         mixer.icons.recycle();
     }
@@ -76,6 +80,7 @@ final class Tile extends View {
         this.control = control;
         id = w.getString("id");
         type = w.getString("type");
+        power = PowerContract.isPower(type) ? new PowerActions(this) : null;
         label = w.getString("label");
         checklist = type.equals(FeatureContract.CHECKLIST) ? new ChecklistPainter(w) : null;
         notes = type.equals(NotesContract.TYPE) ? new NotesPainter(w.optString(NotesContract.TEXT_KEY, "")) : null;
@@ -161,7 +166,7 @@ final class Tile extends View {
         if (type.equals("battery")) return "battery:" + device.battery + ":" + device.charging;
         if (type.equals("clock")) return "clock:" + (System.currentTimeMillis() / 60000);
         if (type.equals("connection_status")) return "connection:" + host.isConnected();
-        if (checklist != null || notes != null || type.equals("label") || type.equals("action_button")) return "static";
+        if (PowerContract.isPower(type) || checklist != null || notes != null || type.equals("label") || type.equals("action_button")) return "static";
         if (!fresh()) return "unavailable";
         if (type.equals("disk_usage")) return "disks:" + control.values.opt("disks");
         if (type.equals("system_monitor"))
@@ -277,6 +282,9 @@ final class Tile extends View {
 
     public boolean performClick() {
         super.performClick();
+        if (power != null) {
+            return power.click();
+        }
         if (type.equals("action_button")
                 || type.equals("microphone")
                 || type.equals("game_mode")

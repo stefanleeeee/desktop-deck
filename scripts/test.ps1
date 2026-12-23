@@ -19,3 +19,8 @@ New-Item -ItemType Directory -Force $androidTests | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'Android test compile failed' }
 & "$jdkBin\java.exe" -cp $androidTests local.desktopdeck.probe.MixerTests
 if ($LASTEXITCODE -ne 0) { throw 'Android tests failed' }
+
+& "$jdkBin\javac.exe" -d $androidTests android/src/local/desktopdeck/probe/PowerContract.java android/src/local/desktopdeck/probe/ActionButtonLayout.java android/test/local/desktopdeck/probe/CompactButtonsTests.java
+if ($LASTEXITCODE -ne 0) { throw 'Compact Android test compile failed' }
+& "$jdkBin\java.exe" -cp $androidTests local.desktopdeck.probe.CompactButtonsTests
+if ($LASTEXITCODE -ne 0) { throw 'Compact Android tests failed' }

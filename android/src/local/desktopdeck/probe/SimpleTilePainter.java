@@ -29,6 +29,10 @@ final class SimpleTilePainter {
             t.text(c, t.label, w / 2, h / 2 + 7, 22, white, Paint.Align.CENTER);
             return;
         }
+        if (PowerContract.isControl(t.type)) {
+            ControlTilePainter.draw(t, c, w, h, white, gray);
+            return;
+        }
         String sub = "",
                 symbol =
                         t.label.length() > 0

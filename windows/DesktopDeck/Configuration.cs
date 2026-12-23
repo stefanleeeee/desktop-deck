@@ -266,7 +266,7 @@ public sealed class DeckScreen {
     public override string ToString() => Name;
 }
 public sealed partial class Widget {
-    public static readonly string[] Types = [FeatureContract.Checklist, NotesContract.Type, "disk_usage", "system_monitor", "media_controls", "action_button", "master_volume", "application_volume", "audio_mixer", "tablet_brightness", "microphone", "mute", "cpu_monitor", "gpu_monitor", "ram_monitor", "game_mode", "monitoring", "connection_status", "clock", "label", "battery"];
+    public static readonly string[] Types = [PowerContract.Shutdown, PowerContract.Sleep, FeatureContract.Checklist, NotesContract.Type, "disk_usage", "system_monitor", "media_controls", "action_button", "master_volume", "application_volume", "audio_mixer", "tablet_brightness", "microphone", "mute", "cpu_monitor", "gpu_monitor", "ram_monitor", "game_mode", "monitoring", "connection_status", "clock", "label", "battery"];
     [Browsable(false)] public string Id { get; set; } = Guid.NewGuid().ToString("N");
     [TypeConverter(typeof(WidgetTypeConverter)), RefreshProperties(RefreshProperties.All)] public string Type { get; set; } = "action_button"; public string Label { get; set; } = "Button"; public string Accent { get; set; } = "#A855F7";
     public int Column {

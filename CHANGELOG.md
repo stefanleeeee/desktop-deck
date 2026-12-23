@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.5 Compact controls and power buttons
+
+- New application buttons are created at1x1, so the last free cell can be filled without resizing first.
+- Microphone/mute buttons support1x1 with centered microphone/headphones vector icons and no caption/status.
+- Add shutdown and sleep widget types, both resizable to1x1. Shutdown requires a tablet confirmation with a session-bound one-use token; reconnect, expiry, replay and stale configuration reject it. No restart widget.
+- Power actions are tested with fake handlers only; live shutdown/sleep are left to the user.
+
+
 ## 0.6.4 Compact mixer columns
 
 - Reduce mixer column width to70% of a layout cell, with a44dp minimum touch width. Keep existing swipe, volume and mute gestures.
