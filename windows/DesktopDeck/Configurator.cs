@@ -158,6 +158,7 @@ public sealed partial class Configurator : Form {
         result.Text = "Есть изменения — нажми «Сохранить на планшет»";
     }
     void ReloadLists(string? selectedId = null) {
+        tabsFingerprint = "";
         screens.Items.Clear();
         screens.Items.AddRange(draft.Screens.Cast<object>().ToArray());
         screens.SelectedItem = draft.Screens.FirstOrDefault(s => s.Id == selectedId) ?? draft.Screens.FirstOrDefault();
@@ -332,29 +333,6 @@ public sealed partial class Configurator : Form {
         ApplyTheme(dialog);
         dialog.ShowDialog(this);
     });
-    void EditActions() {
-        using var dialog = new Form { Text = "Desktop Deck — Actions (local Windows only)", Width = 850, Height = 600, StartPosition = FormStartPosition.CenterParent };
-        var list = new ListBox { Dock = DockStyle.Left, Width = 280 };
-        var grid = new PropertyGrid { Dock = DockStyle.Fill, ToolbarVisible = false };
-        void Reload() {
-            list.Items.Clear();
-            list.Items.AddRange(draft.Actions.Cast<object>().ToArray());
-        }
-        var controls = Buttons(("+ Action", () => { var a = new DeckAction(); draft.Actions.Add(a); Reload(); list.SelectedItem = a; Changed(); }
-        ), ("Delete", () => { if (list.SelectedItem is DeckAction a) { draft.Actions.Remove(a); Reload(); Changed(); } }
-        ), ("Choose target…", () => { if (list.SelectedItem is DeckAction a) { using var file = new OpenFileDialog(); if (file.ShowDialog(dialog) == DialogResult.OK) { a.Target = file.FileName; grid.Refresh(); Changed(); } } }
-        ));
-        controls.Dock = DockStyle.Bottom;
-        controls.Height = 60;
-        dialog.Controls.Add(grid);
-        dialog.Controls.Add(list);
-        dialog.Controls.Add(controls);
-        list.SelectedIndexChanged += (_, _) => grid.SelectedObject = list.SelectedItem;
-        grid.PropertyValueChanged += (_, _) => { Changed(); list.Refresh(); };
-        Reload();
-        ApplyTheme(dialog);
-        dialog.ShowDialog(this);
-    }
     void Guard(Action action) {
         try {
             action();

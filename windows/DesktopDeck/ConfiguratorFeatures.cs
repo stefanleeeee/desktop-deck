@@ -48,8 +48,11 @@ public sealed partial class Configurator {
         }
     }
     void HistoryKey(object? sender, KeyEventArgs args) {
-        if (args.Control && args.KeyCode is Keys.Z or Keys.Y) {
-            MoveHistory(args.KeyCode == Keys.Y || args.Shift ? 1 : -1);
+        var focused = FindFocused(this);
+        if (args.KeyCode == Keys.Delete && args.Modifiers == Keys.None && Selected != null
+            && focused is not (TextBoxBase or NumericUpDown or ComboBox or PropertyGrid)
+            && !properties.ContainsFocus) {
+            DeleteWidget();
             args.SuppressKeyPress = true;
             args.Handled = true;
         }

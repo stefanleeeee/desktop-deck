@@ -2,7 +2,7 @@ using System.Drawing.Drawing2D;
 
 namespace DesktopDeck;
 
-internal enum EditorSymbol { None, Layers, Undo, Redo, Settings, Plus, Tablet, Chip, Disks, Tasks, Mixer, Music, Apps, Chevron, Copy, Trash, Grid, Folder, Volume, Mic, Power, Moon, Search }
+internal enum EditorSymbol { None, Layers, Undo, Redo, Settings, Plus, Tablet, Chip, Disks, Tasks, Mixer, Music, Apps, Chevron, Copy, Trash, Grid, Folder, Volume, Mic, Power, Moon, Search, Home, ArrowLeft, ArrowRight, Save, Palette }
 
 internal static class EditorGlyph {
     public static EditorSymbol ForWidget(string type) => type switch {
@@ -31,6 +31,32 @@ internal static class EditorGlyph {
     }
     static void Shape(Graphics g, Pen p, EditorSymbol symbol) {
         switch (symbol) {
+            case EditorSymbol.Home:
+                g.DrawLines(p, new PointF[] { new(2, 11), new(12, 2), new(22, 11) });
+                g.DrawLines(p, new PointF[] { new(5, 9), new(5, 22), new(19, 22), new(19, 9) });
+                g.DrawRectangle(p, 10, 15, 4, 7);
+                break;
+            case EditorSymbol.ArrowLeft:
+            case EditorSymbol.ArrowRight:
+                if (symbol == EditorSymbol.ArrowRight) {
+                    g.TranslateTransform(24, 0);
+                    g.ScaleTransform(-1, 1);
+                }
+                g.DrawLine(p, 3, 12, 21, 12);
+                g.DrawLines(p, new PointF[] { new(10, 5), new(3, 12), new(10, 19) });
+                break;
+            case EditorSymbol.Save:
+                g.DrawRectangle(p, 3, 3, 18, 18);
+                g.DrawRectangle(p, 7, 3, 10, 6);
+                g.DrawRectangle(p, 7, 14, 10, 7);
+                break;
+            case EditorSymbol.Palette:
+                g.DrawEllipse(p, 2, 2, 20, 20);
+                g.DrawEllipse(p, 6, 7, 2, 2);
+                g.DrawEllipse(p, 12, 5, 2, 2);
+                g.DrawEllipse(p, 16, 10, 2, 2);
+                g.DrawEllipse(p, 7, 14, 2, 2);
+                break;
             case EditorSymbol.Layers:
                 g.DrawPolygon(p, new PointF[] { new(12, 2), new(22, 7), new(12, 12), new(2, 7) });
                 g.DrawLines(p, new PointF[] { new(2, 12), new(12, 17), new(22, 12) });

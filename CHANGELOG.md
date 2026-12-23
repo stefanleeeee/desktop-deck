@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.1 Configurator usability fixes
+
+- Resolve screen tabs by stable ID after profiles, Apply and history reloads instead of retaining obsolete screen objects.
+- Fit the tablet to the available workspace; remove the zoom/device toolbar and move the grid toggle beside screen tabs. Redraw the entire tablet frame when resized.
+- Resize selected widgets from any corner with diagonal cursors and no visible handles. Delete removes the selected widget outside text/property inputs; undo/redo remain available through header arrows.
+- Separate the element list from application creation, show native app icons and widget types, and clarify profiles, drafts and button commands. Add missing inspector icons and explain automatic mixer colors.
+- Validation: Windows publish and a hidden 1366x768 editor snapshot. No Android, audio, transport or power changes; interactive checks are left to the user.
+
 ## 0.7.0 Desktop creator shell
 
 - Redesign the Windows configurator around the existing tablet preview: searchable grouped sidebar, screen tabs, tablet frame, persistent property inspector and Apply action.

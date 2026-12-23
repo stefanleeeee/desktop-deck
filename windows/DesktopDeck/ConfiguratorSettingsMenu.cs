@@ -10,15 +10,15 @@ public sealed partial class Configurator {
         settingsMenu.Items.Add(new ToolStripSeparator());
         Item("Подключение и мониторинг…", ConnectionSettings);
         Item("Выбрать видеокарту…", ChooseGpu);
-        Item("Профили…", ManageProfiles);
+        Item("Профили — отдельные раскладки…", ManageProfiles);
         settingsMenu.Items.Add(new ToolStripSeparator());
         Item("Импортировать раскладку…", Import);
         Item("Экспортировать раскладку…", Export);
-        Item("Сохранить черновик", SaveDraft);
+        Item("Сохранить черновик без применения", SaveDraft);
         Item("Отменить неприменённые изменения", Revert);
         settingsMenu.Items.Add(new ToolStripSeparator());
         Item("Вставить скопированный виджет", PasteWidget);
-        Item("Редактор действий…", EditActions);
+        Item("Команды кнопок…", EditActions);
         Item("Собрать журналы", () => { runtime.CollectTabletLogs(); result.Text = "Журналы собраны в папке Desktop Deck / logs"; });
         settingsMenu.Items.Add(new ToolStripSeparator());
         var startup = new ToolStripMenuItem("Запускать вместе с Windows") { CheckOnClick = true };

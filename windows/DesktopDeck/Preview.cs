@@ -34,17 +34,12 @@ sealed partial class Preview : Control {
         painter.Draw(e.Graphics, Area, config, Screen, StateSource?.Invoke() ?? new Dictionary<string, object?>(), ConnectionSource?.Invoke() ?? false, selected: null, showGrid: ShowGrid, assetSource: AssetSource);
         DrawEditorSelection(e.Graphics);
     }
-    RectangleF ResizeHandle() {
-        if (Screen == null || Selected == null)
-            return RectangleF.Empty;
-        var b = PreviewPainter.TileBounds(Screen, Selected);
-        return new(Area.X + b.Right * Area.Width / 1280 - 10, Area.Y + b.Bottom * Area.Height / 800 - 10, 16, 16);
-    }
     protected override void OnMouseDown(MouseEventArgs e) {
         base.OnMouseDown(e);
+        Focus();
         if (Screen == null || !Area.Contains(e.Location))
             return;
-        if (e.Button == MouseButtons.Left && Selected != null && ResizeHandle().Contains(e.Location)) {
+        if (e.Button == MouseButtons.Left && BeginCornerResize(e.Location)) {
             resizing = true;
             changedSize = false;
             Capture = true;
@@ -68,7 +63,7 @@ sealed partial class Preview : Control {
     }
     protected override void OnMouseMove(MouseEventArgs e) {
         base.OnMouseMove(e);
-        Cursor = resizing || ResizeHandle().Contains(e.Location) ? Cursors.SizeNWSE : Cursors.Default;
+        Cursor = CornerCursor(e.Location);
         if (moving && Screen != null && Selected != null) {
             float px = (e.X - Area.X) * 1280 / Area.Width, py = (e.Y - Area.Y) * 800 / Area.Height;
             int col = originalColumn + (int)Math.Round((px - dragX) * Screen.Columns / 1248), row = originalRow + (int)Math.Round((py - dragY) * Screen.Rows / 692);
@@ -81,9 +76,7 @@ sealed partial class Preview : Control {
         }
         if (!resizing || Screen == null || Selected == null)
             return;
-        double x = (e.X - Area.X) * 1280 / Area.Width, y = (e.Y - Area.Y) * 800 / Area.Height;
-        int columns = (int)Math.Round((x - 16 + 6) * Screen.Columns / 1248) - Selected.Column, rows = (int)Math.Round((y - 50 + 6) * Screen.Rows / 692) - Selected.Row;
-        if ((columns != Selected.ColumnSpan || rows != Selected.RowSpan) && WidgetRules.TryResize(Screen, Selected, columns, rows)) {
+        if (ResizeFromCorner(e.Location)) {
             changedSize = true;
             Invalidate();
         }

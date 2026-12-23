@@ -42,15 +42,19 @@ public sealed partial class Configurator {
         if (widget.Type == PowerContract.Shutdown) { InspectorHint("Перед завершением работы планшет попросит подтверждение."); }
         InspectorGeometry(widget, screen);
         InspectorSection("Оформление виджета");
-        InspectorAction("Цвет виджета…", ChooseColor);
+        if (widget.Type == "audio_mixer") {
+            InspectorHint("Цвета полосок микшера назначаются приложениям автоматически.");
+        } else {
+            InspectorAction("Цвет виджета…", ChooseColor, EditorSymbol.Palette);
+        }
         InspectorAction("Все свойства…", () => ShowAdvanced(new WidgetProperties(widget)), EditorSymbol.Settings);
     }
     void BuildApplicationInspector(Widget widget, DeckScreen screen) {
         var action = draft.Actions.FirstOrDefault(item => item.Id == widget.ActionId);
         InspectorHint("Запускает: " + (action?.Name ?? "ещё не выбрано"));
         InspectorAction("Приложение или ярлык…", () => ChooseApplicationFor(widget), EditorSymbol.Apps);
-        InspectorAction("Выбрать действие…", ChooseAction);
-        InspectorAction("Изменить иконку…", ChooseIcon);
+        InspectorAction("Выбрать команду…", ChooseAction, EditorSymbol.Settings);
+        InspectorAction("Изменить иконку…", ChooseIcon, EditorSymbol.Apps);
         var show = new EditorCheckBox(palette, ActionButtonLayout.LabelOption(widget), widget.ShowLabel) { Font = Font };
         show.CheckedChanged += (_, _) => {
             bool previous = widget.ShowLabel;
@@ -64,22 +68,24 @@ public sealed partial class Configurator {
     void BuildScreenInspector(DeckScreen screen) {
         InspectorHint("Настройки экрана");
         InspectorText("Название", screen.Name, text => screen.Name = text);
-        InspectorHint("Выбери виджет в превью или добавь новый слева. Перетаскивай для перемещения; угол выделения меняет размер.");
+        InspectorHint("Выбери виджет или добавь его слева. Тяни середину для перемещения, любой угол — для размера. Delete удаляет выбранный виджет.");
         InspectorSection("Сетка и порядок");
         InspectorAction("Плотность сетки…", () => ShowAdvanced(screen), EditorSymbol.Grid);
-        InspectorAction(draft.DefaultScreenId == screen.Id ? "Открывается первым" : "Открывать первым", () => { draft.DefaultScreenId = screen.Id; Changed(); });
+        InspectorAction(draft.DefaultScreenId == screen.Id ? "Открывается первым" : "Открывать первым", () => { draft.DefaultScreenId = screen.Id; Changed(); }, EditorSymbol.Home);
         InspectorAction("Создать копию экрана", DuplicateScreen, EditorSymbol.Copy);
-        InspectorAction("Передвинуть раньше", () => MoveScreen(-1));
-        InspectorAction("Передвинуть позже", () => MoveScreen(1));
+        InspectorAction("Передвинуть раньше", () => MoveScreen(-1), EditorSymbol.ArrowLeft);
+        InspectorAction("Передвинуть позже", () => MoveScreen(1), EditorSymbol.ArrowRight);
         if (draft.Screens.Count > 1) {
             InspectorAction("Удалить экран…", () => {
                 if (MessageBox.Show(this, "Удалить экран со всеми его виджетами?", "Desktop Deck", MessageBoxButtons.YesNo) == DialogResult.Yes) { DeleteScreen(); }
             }, EditorSymbol.Trash);
         }
         InspectorSection("Раскладка");
-        InspectorAction("Профили…", ManageProfiles);
-        InspectorAction("Сохранить черновик", SaveDraft);
-        InspectorAction("Редактор действий…", EditActions);
+        InspectorHint("Профиль — отдельная раскладка со своими экранами и кнопками.");
+        InspectorAction("Управлять профилями…", ManageProfiles, EditorSymbol.Layers);
+        InspectorAction("Сохранить без применения", SaveDraft, EditorSymbol.Save);
+        InspectorHint("Черновик сохраняется на компьютере. «Применить» отправляет изменения на планшет.");
+        InspectorAction("Команды кнопок…", EditActions, EditorSymbol.Settings);
     }
     void InspectorGeometry(Widget widget, DeckScreen screen) {
         var title = new EditorButton(palette, (geometryExpanded ? "▾  " : "▸  ") + "Размер и положение", () => { geometryExpanded = !geometryExpanded; ShowSelection(); }) {

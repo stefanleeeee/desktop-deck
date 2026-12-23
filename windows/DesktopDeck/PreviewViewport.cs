@@ -2,21 +2,15 @@ namespace DesktopDeck;
 
 internal sealed class PreviewViewport : Panel {
     readonly TabletFrame frame;
-    public int ZoomPercent { get; private set; } = 100;
     public PreviewViewport(Control preview) {
         DoubleBuffered = true;
-        AutoScroll = true;
+        AutoScroll = false;
         BackColor = EditorPalette.Background;
         Dock = DockStyle.Fill;
         frame = new TabletFrame { Padding = new Padding(13, 18, 13, 13) };
         preview.Dock = DockStyle.Fill;
         frame.Controls.Add(preview);
         Controls.Add(frame);
-    }
-    public void Zoom(int value) {
-        ZoomPercent = Math.Clamp(value, 50, 200);
-        AutoScrollPosition = Point.Empty;
-        ArrangeFrame();
     }
     protected override void OnSizeChanged(EventArgs e) {
         base.OnSizeChanged(e);
@@ -26,14 +20,17 @@ internal sealed class PreviewViewport : Panel {
         float availableWidth = Math.Max(80, ClientSize.Width - 32);
         float availableHeight = Math.Max(60, ClientSize.Height - 30);
         float fit = Math.Min(availableWidth, (availableHeight - 31) * 1.6f + 26);
-        int width = Math.Max(80, (int)(fit * ZoomPercent / 100));
+        int width = Math.Max(80, (int)fit);
         int height = Math.Max(60, (int)((width - 26) / 1.6f + 31));
-        AutoScrollMinSize = new Size(width + 32, height + 30);
-        frame.Bounds = new Rectangle(Math.Max(16, (ClientSize.Width - width) / 2) + AutoScrollPosition.X,
-            Math.Max(14, (ClientSize.Height - height) / 2) + AutoScrollPosition.Y, width, height);
+        frame.Bounds = new Rectangle((ClientSize.Width - width) / 2,
+            (ClientSize.Height - height) / 2, width, height);
     }
     sealed class TabletFrame : Panel {
-        public TabletFrame() { DoubleBuffered = true; BackColor = Color.FromArgb(12, 13, 14); }
+        public TabletFrame() {
+            DoubleBuffered = true;
+            ResizeRedraw = true;
+            BackColor = Color.FromArgb(12, 13, 14);
+        }
         protected override void OnPaint(PaintEventArgs e) {
             base.OnPaint(e);
             var g = e.Graphics;

@@ -25,18 +25,22 @@ public sealed partial class Configurator {
             Width = 206, Symbol = EditorSymbol.Apps, TrailingPlus = true, Quiet = true, Height = 42, Margin = Padding.Empty
         };
         apps.Controls.Add(addApp);
-        apps.Controls.Add(new Label { Text = "НА ЭКРАНЕ", Width = 206, Height = 30, ForeColor = EditorPalette.Muted, TextAlign = ContentAlignment.MiddleLeft });
+        apps.Controls.Add(new Label {
+            Text = "Выбери .exe или ярлык — значок появится автоматически.",
+            Width = 206, Height = 62, ForeColor = EditorPalette.Muted
+        });
+        var elements = SidebarGroup(sidebar, "Элементы экрана", false);
         widgets.Dock = DockStyle.None;
-        widgets.Size = new Size(206, 190);
+        widgets.Size = new Size(206, 224);
         widgets.Font = Font;
         widgets.BackColor = EditorPalette.Sidebar;
         widgets.ForeColor = EditorPalette.Text;
         widgets.BorderStyle = BorderStyle.None;
-        apps.Controls.Add(widgets);
+        elements.Controls.Add(widgets);
         var actions = SidebarGroup(sidebar, "Действия", false);
         extraCatalog = actions;
         foreach (string type in Widget.Types.Where(type => !types.Contains(type))) { AddCatalogRow(actions, type); }
-        var allActions = new EditorButton(palette, "Редактор действий…", EditActions) { Width = 206, Height = 38 };
+        var allActions = new EditorButton(palette, "Команды кнопок…", EditActions) { Width = 206, Height = 38, Symbol = EditorSymbol.Settings };
         actions.Controls.Add(allActions);
         var catalog = new EditorButton(palette, "Каталог с примерами…", AddWidget) { Width = 206, Height = 38, Margin = new(0, 12, 0, 8) };
         sidebar.Controls.Add(catalog);

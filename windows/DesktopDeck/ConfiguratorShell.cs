@@ -4,7 +4,6 @@ public sealed partial class Configurator {
     readonly EditorPalette palette = new();
     readonly FlowLayoutPanel screenTabs = new() { Dock = DockStyle.Fill, WrapContents = false, AutoScroll = true };
     readonly EditorInspectorHeading inspectorTitle = new() { Dock = DockStyle.Fill };
-    readonly Label zoomLabel = new() { Width = 52, Height = 38, TextAlign = ContentAlignment.MiddleCenter };
     readonly ToolTip editorTips = new();
     PreviewViewport? viewport;
     ContextMenuStrip? settingsMenu;
@@ -62,8 +61,8 @@ public sealed partial class Configurator {
         var brand = new EditorBrand(palette) { Dock = DockStyle.Fill };
         header.Controls.Add(brand, 0, 0);
         var historyTools = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false, Margin = Padding.Empty };
-        undoFeature = IconButton(EditorSymbol.Undo, "Отменить · Ctrl+Z", () => MoveHistory(-1));
-        redoFeature = IconButton(EditorSymbol.Redo, "Повторить · Ctrl+Y", () => MoveHistory(1));
+        undoFeature = IconButton(EditorSymbol.Undo, "Отменить изменение", () => MoveHistory(-1));
+        redoFeature = IconButton(EditorSymbol.Redo, "Повторить изменение", () => MoveHistory(1));
         historyTools.Controls.Add(undoFeature);
         historyTools.Controls.Add(redoFeature);
         header.Controls.Add(historyTools, 1, 0);
@@ -78,28 +77,22 @@ public sealed partial class Configurator {
         return Bordered(header, bottom: true);
     }
     Control BuildCreatorCanvas() {
-        var center = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, Margin = Padding.Empty };
+        var center = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Margin = Padding.Empty };
         center.RowStyles.Add(new(SizeType.Absolute, 56));
         center.RowStyles.Add(new(SizeType.Percent, 100));
-        center.RowStyles.Add(new(SizeType.Absolute, 60));
         screenTabs.Padding = new Padding(16, 2, 8, 0);
-        center.Controls.Add(Bordered(screenTabs, bottom: true), 0, 0);
+        var navigation = new Panel { Dock = DockStyle.Fill, Margin = Padding.Empty };
+        var grid = IconButton(EditorSymbol.Grid, "Показать / скрыть сетку", () => {
+            preview.ShowGrid = !preview.ShowGrid;
+            preview.Invalidate();
+        });
+        grid.Dock = DockStyle.Right;
+        grid.Width = 44;
+        navigation.Controls.Add(screenTabs);
+        navigation.Controls.Add(grid);
+        center.Controls.Add(Bordered(navigation, bottom: true), 0, 0);
         viewport = new PreviewViewport(preview);
         center.Controls.Add(viewport, 0, 1);
-        var toolbar = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false, Padding = new(18, 8, 8, 6), Margin = Padding.Empty };
-        toolbar.Controls.Add(new Label { Text = "Предпросмотр", AutoSize = false, Width = 112, Height = 38, TextAlign = ContentAlignment.MiddleLeft, ForeColor = EditorPalette.Muted });
-        var format = new EditorButton(palette, "Планшет · 1280 × 800", () => SetCanvasZoom(100)) {
-            Width = 220, Symbol = EditorSymbol.Tablet, Margin = new(0, 0, 12, 0)
-        };
-        editorTips.SetToolTip(format, "Вписать в окно · виджеты и размеры планшета сохранены");
-        toolbar.Controls.Add(format);
-        var grid = IconButton(EditorSymbol.Grid, "Показать / скрыть сетку", () => { preview.ShowGrid = !preview.ShowGrid; preview.Invalidate(); });
-        toolbar.Controls.Add(grid);
-        toolbar.Controls.Add(new EditorButton(palette, "−", () => SetCanvasZoom(viewport.ZoomPercent - 25)) { Width = 36, Margin = new(10, 0, 0, 0) });
-        zoomLabel.Text = "100%";
-        toolbar.Controls.Add(zoomLabel);
-        toolbar.Controls.Add(new EditorButton(palette, "+", () => SetCanvasZoom(viewport.ZoomPercent + 25)) { Width = 36, Margin = Padding.Empty });
-        center.Controls.Add(toolbar, 0, 2);
         return center;
     }
     Control BuildCreatorInspector() {
@@ -126,10 +119,6 @@ public sealed partial class Configurator {
         footer.Controls.Add(applyEditorButton);
         panel.Controls.Add(footer, 0, 2);
         return Bordered(panel, left: true);
-    }
-    void SetCanvasZoom(int percent) {
-        viewport?.Zoom(percent);
-        zoomLabel.Text = (viewport?.ZoomPercent ?? 100) + "%";
     }
     EditorButton IconButton(EditorSymbol glyph, string hint, Action action) {
         var button = new EditorButton(palette, "", action) { Symbol = glyph, Width = 38, Height = 40, Quiet = true, BackColor = EditorPalette.Background, Margin = new(2, 0, 2, 0) };
@@ -158,15 +147,21 @@ public sealed partial class Configurator {
             foreach (Control old in screenTabs.Controls.Cast<Control>().ToArray()) { old.Dispose(); }
             screenTabs.Controls.Clear();
             foreach (var page in draft.Screens) {
+                string pageId = page.Id;
                 var tab = new EditorButton(palette, page.Name, () => {
-                    if (Screen == page) { widgets.ClearSelected(); ShowSelection(); }
-                    else { screens.SelectedItem = page; }
+                    SelectCreatorScreen(pageId);
                 }) {
                     TabStyle = true, Quiet = true, SelectedTab = page == Screen, Height = 46,
                     Width = Math.Clamp(TextRenderer.MeasureText(page.Name, Font).Width + 42, 110, 220),
                     BackColor = EditorPalette.Background, Margin = new(0, 0, 2, 0)
                 };
-                tab.MouseUp += (_, args) => { if (args.Button == MouseButtons.Right) { screens.SelectedItem = page; widgets.ClearSelected(); ShowSelection(); } };
+                tab.MouseUp += (_, args) => {
+                    if (args.Button == MouseButtons.Right) {
+                        SelectCreatorScreen(pageId);
+                        widgets.ClearSelected();
+                        ShowSelection();
+                    }
+                };
                 screenTabs.Controls.Add(tab);
             }
             screenTabs.Controls.Add(IconButton(EditorSymbol.Plus, "Добавить экран", AddScreen));
@@ -176,7 +171,21 @@ public sealed partial class Configurator {
         inspectorTitle.Invalidate();
         if (undoFeature != null) { RefreshHistoryButtons(); }
     }
+    void SelectCreatorScreen(string id) {
+        var page = draft.Screens.FirstOrDefault(item => item.Id == id);
+        if (page == null) {
+            return;
+        }
+        if (Screen?.Id == id) {
+            widgets.ClearSelected();
+            ShowSelection();
+        } else {
+            screens.SelectedItem = page;
+        }
+    }
     void DisposeCreatorShell() {
+        listIcons.Dispose();
+        listDetailFont.Dispose();
         editorTips.Dispose();
         settingsMenu?.Dispose();
         screens.Dispose();

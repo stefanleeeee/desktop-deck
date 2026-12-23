@@ -6,7 +6,7 @@ internal static class FeatureText {
     public const string Profiles = "Профили…";
     public const string ProfileTitle = "Профили — независимые раскладки";
     public const string ProfilesErrorTitle = "Профили";
-    public const string UndoDone = "Изменение отменено · Ctrl+Y — повторить";
+    public const string UndoDone = "Изменение отменено";
     public const string RedoDone = "Изменение повторено";
     public const string Rename = "Переименовать";
     public const string DuplicateProfile = "+ Копия текущего";
