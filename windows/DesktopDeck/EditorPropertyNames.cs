@@ -2,6 +2,7 @@ namespace DesktopDeck;
 
 internal static class EditorPropertyNames {
     public static string For(string name) => name switch {
+        "UseIndividualColors" => "Использовать индивидуальные цвета", "WidgetAccent" => "Цвет новых виджетов (#RRGGBB)",
         "Columns" => "Столбцы", "Rows" => "Строки", "Name" or "Label" => "Название",
         "Column" => "Столбец (от 0)", "Row" => "Строка (от 0)", "ColumnSpan" => "Ширина в клетках",
         "RowSpan" => "Высота в клетках", "Accent" => "Цвет (#RRGGBB)", "Type" => "Тип виджета",

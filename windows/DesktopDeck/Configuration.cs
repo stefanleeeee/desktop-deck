@@ -56,6 +56,7 @@ public sealed class DeckConfig {
             action.Validate();
         }
         foreach (var screen in Screens) {
+            DeckColors.Validate(screen);
             Id(screen.Id);
             if (!screenIds.Add(screen.Id) || screen.Name.Length is < 1 or > 80 || screen.Columns is < 1 or > 24 || screen.Rows is < 1 or > 16 || screen.Widgets.Count > 128)
                 throw new InvalidDataException("Неверные параметры экрана.");
@@ -260,14 +261,14 @@ public sealed partial class DeckSettings {
             throw new InvalidDataException("Неверные настройки подключения/мониторинга.");
     }
 }
-public sealed class DeckScreen {
+public sealed partial class DeckScreen {
     [Browsable(false)] public string Id { get; set; } = Guid.NewGuid().ToString("N"); public string Name { get; set; } = "New Screen";
     public int Columns { get; set; } = 12; public int Rows { get; set; } = 8;
     [Browsable(false)] public List<Widget> Widgets { get; set; } = [];
     public override string ToString() => Name;
 }
 public sealed partial class Widget {
-    public static readonly string[] Types = [PowerContract.Shutdown, PowerContract.Sleep, FeatureContract.Checklist, NotesContract.Type, "disk_usage", "system_monitor", "media_controls", "action_button", "master_volume", "application_volume", "audio_mixer", "tablet_brightness", "microphone", "mute", "cpu_monitor", "gpu_monitor", "ram_monitor", "game_mode", "monitoring", "connection_status", "clock", "label", "battery"];
+    public static readonly string[] Types = [PowerContract.Screenshot, PowerContract.Restart, PowerContract.Lock, PowerContract.Shutdown, PowerContract.Sleep, FeatureContract.Checklist, NotesContract.Type, "disk_usage", "system_monitor", "media_controls", "action_button", "master_volume", "application_volume", "audio_mixer", "tablet_brightness", "microphone", "mute", "cpu_monitor", "gpu_monitor", "ram_monitor", "game_mode", "monitoring", "connection_status", "clock", "label", "battery"];
     [Browsable(false)] public string Id { get; set; } = Guid.NewGuid().ToString("N");
     [TypeConverter(typeof(WidgetTypeConverter)), RefreshProperties(RefreshProperties.All)] public string Type { get; set; } = "action_button"; public string Label { get; set; } = "Button"; public string Accent { get; set; } = "#A855F7";
     public int Column {

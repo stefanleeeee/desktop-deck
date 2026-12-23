@@ -9,7 +9,7 @@ internal static class PowerButtonTests {
     }
     public static void Run() {
         LastFreeCell();
-        foreach (string type in new[] { "action_button", PowerContract.Mute, PowerContract.Microphone, PowerContract.Shutdown, PowerContract.Sleep }) {
+        foreach (string type in new[] { "action_button", PowerContract.Mute, PowerContract.Microphone, PowerContract.Shutdown, PowerContract.Sleep, PowerContract.Restart, PowerContract.Lock, PowerContract.Screenshot }) {
             var screen = new DeckScreen { Columns = 24, Rows = 16 };
             var widget = WidgetRules.Create(type, screen);
             Check(widget.ColumnSpan == 1 && widget.RowSpan == 1 && !ActionButtonLayout.ShowLabel(widget));
@@ -47,6 +47,14 @@ internal static class PowerButtonTests {
         using var confirm = Message(PowerContract.ConfirmShutdown, challenge.Token);
         Check(handler.TryHandle(shutdown, confirm.RootElement, []) && fake.Shutdowns == 1);
         Reject(() => handler.TryHandle(shutdown, confirm.RootElement, []));
+        var restart = new Widget { Id = "restart1", Type = PowerContract.Restart };
+        handler.TryHandle(restart, request.RootElement, response);
+        var restartChallenge = (PowerChallenge)response[PowerContract.Confirmation]!;
+        Check(fake.Restarts == 0);
+        using var restartConfirm = Message(PowerContract.ConfirmShutdown, restartChallenge.Token);
+        handler.TryHandle(restart, restartConfirm.RootElement, []);
+        Check(fake.Restarts == 1);
+        Reject(() => handler.TryHandle(restart, restartConfirm.RootElement, []));
         handler.TryHandle(shutdown, request.RootElement, response);
         challenge = (PowerChallenge)response[PowerContract.Confirmation]!;
         clock += PowerContract.ConfirmationMilliseconds + 1;
@@ -70,5 +78,7 @@ internal static class PowerButtonTests {
         public int Sleeps;
         public void Shutdown() => Shutdowns++;
         public void Sleep() => Sleeps++;
+        public int Restarts;
+        public void Restart() => Restarts++;
     }
 }

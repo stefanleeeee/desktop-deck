@@ -21,6 +21,15 @@ internal static class ControlIconPainter {
                 graphics.DrawArc(pen, -10, -9, 20, 20, 0, 180);
                 graphics.DrawLine(pen, 0, 11, 0, 15);
                 graphics.DrawLine(pen, -5, 15, 5, 15);
+            } else if (type == PowerContract.Screenshot) {
+                graphics.DrawRectangle(pen, -14, -10, 28, 20);
+                graphics.DrawEllipse(pen, -6, -6, 12, 12);
+            } else if (type == PowerContract.Lock) {
+                graphics.DrawArc(pen, -7, -15, 14, 22, 180, 180);
+                graphics.DrawRectangle(pen, -11, -4, 22, 18);
+            } else if (type == PowerContract.Restart) {
+                graphics.DrawArc(pen, -12, -12, 24, 24, -70, 290);
+                graphics.DrawLines(pen, new PointF[] { new(5, -15), new(11, -10), new(5, -6) });
             } else if (type == PowerContract.Shutdown) {
                 graphics.DrawArc(pen, -12, -12, 24, 24, -55, 290);
                 graphics.DrawLine(pen, 0, -15, 0, -2);

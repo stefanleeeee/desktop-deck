@@ -56,6 +56,7 @@ final class ProtocolConstants {
     static final String CAPABILITY_DIAGNOSTICS = "diagnostics";
     static final String CAPABILITY_MAX_FRAME_BYTES = "maxFrameBytes";
     static final String[] WIDGET_TYPES = {
+        PowerContract.SCREENSHOT, PowerContract.RESTART, PowerContract.LOCK,
         PowerContract.SHUTDOWN,
         PowerContract.SLEEP,
         FeatureContract.CHECKLIST,

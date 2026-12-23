@@ -25,7 +25,7 @@ public sealed partial class PreviewPainter {
             int last = Math.Min(sessions.Count, (int)Math.Ceiling(box.Width / column));
             for (int index = 0; index < last; index++) {
                 float center = box.X + start + column * (index + .5f);
-                DrawMixerColumn(graphics, box, body, column, center, sessions[index], config, accent, assetSource);
+                DrawMixerColumn(graphics, box, body, column, center, sessions[index], config, accent, assetSource, widget.UseIndividualColors);
             }
             if (content > box.Width) {
                 float width = Math.Max(24, box.Width * box.Width / content);
@@ -36,9 +36,9 @@ public sealed partial class PreviewPainter {
         }
     }
     void DrawMixerColumn(Graphics graphics, RectangleF box, float body, float column, float center,
-            AudioSessions.SessionInfo session, DeckConfig config, Color accent, Func<string, string?>? assetSource) {
+            AudioSessions.SessionInfo session, DeckConfig config, Color accent, Func<string, string?>? assetSource, bool individualColors) {
         var image = MixerImage(config, session.IconId, assetSource);
-        Color color = image == null ? accent : MixerPreviewAccent.Read(image, accent);
+        Color color = image == null || !individualColors ? accent : MixerPreviewAccent.Read(image, accent);
         float top = box.Y + 36 + body * .20f;
         float bottom = box.Y + 36 + body * .76f;
         float width = Math.Min(30, column * .4f);

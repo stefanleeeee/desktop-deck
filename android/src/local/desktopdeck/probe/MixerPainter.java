@@ -65,7 +65,7 @@ final class MixerPainter {
         boolean muted = item.optBoolean("muted");
         String iconId = item.optString("iconId");
         Bitmap image = t.mixer.icons.get(t.getContext(), iconId);
-        int color = image == null ? t.accent : t.mixer.icons.accent(iconId, image, t.accent);
+        int color = image == null || !t.individualColors ? t.accent : t.mixer.icons.accent(iconId, image, t.accent);
         float left = layout.columnLeft(column, t.mixer.scroll);
         float cx = left + layout.columnWidth() / 2;
         t.text(c, String.format(Locale.US, "%.0f%%", amount), cx, layout.percentY() + 5, 14, white, Paint.Align.CENTER);

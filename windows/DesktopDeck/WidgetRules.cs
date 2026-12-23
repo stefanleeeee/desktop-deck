@@ -13,7 +13,7 @@ public static class WidgetRules {
         "audio_mixer" => (280, 240),
         "label" => (48, 24),
         "clock" => (96, 64),
-        "action_button" or PowerContract.Mute or PowerContract.Microphone or PowerContract.Shutdown or PowerContract.Sleep => ActionButtonLayout.Minimum(w),
+        PowerContract.Screenshot or PowerContract.Restart or PowerContract.Lock or "action_button" or PowerContract.Mute or PowerContract.Microphone or PowerContract.Shutdown or PowerContract.Sleep => ActionButtonLayout.Minimum(w),
         _ => (96, 100)
     };
     public static void ValidateMinimum(DeckScreen screen, Widget w) {
@@ -47,7 +47,7 @@ public static class WidgetRules {
     public static Widget Create(string type, DeckScreen screen) {
         if (!Widget.Types.Contains(type))
             throw new InvalidDataException("Неизвестный тип виджета.");
-        var widget = new Widget { Type = type, Label = WidgetNames.Display(type) };
+        var widget = new Widget { Type = type, Label = WidgetNames.Display(type), Accent = screen.WidgetAccent };
         if (ActionButtonLayout.Supported(widget)) {
             widget.ColumnSpan = 1;
             widget.RowSpan = 1;
@@ -80,7 +80,7 @@ public static class WidgetRules {
     }
 }
 public static class WidgetNames {
-    static readonly Dictionary<string, string> Labels = new() { [PowerContract.Shutdown] = "Завершение работы", [PowerContract.Sleep] = "Спящий режим", [FeatureContract.Checklist] = "Список дел", [NotesContract.Type] = "Заметки", ["disk_usage"] = "Диски: свободное место", ["action_button"] = "Кнопка приложения", ["master_volume"] = "Громкость компьютера", ["application_volume"] = "Громкость приложения", ["audio_mixer"] = "Микшер звука", ["tablet_brightness"] = "Яркость планшета", ["microphone"] = "Микрофон", ["mute"] = "Выключение звука", ["cpu_monitor"] = "Загрузка процессора", ["gpu_monitor"] = "Загрузка видеокарты", ["ram_monitor"] = "Оперативная память", ["game_mode"] = "Игровой режим", ["monitoring"] = "Включение мониторинга", ["connection_status"] = "USB-подключение", ["clock"] = "Часы", ["label"] = "Текст", ["battery"] = "Заряд планшета", ["system_monitor"] = "Система: CPU / GPU / RAM", ["media_controls"] = "Плеер: музыка и кнопки" };
+    static readonly Dictionary<string, string> Labels = new() { [PowerContract.Screenshot] = "Скриншот всех мониторов", [PowerContract.Restart] = "Перезагрузка", [PowerContract.Lock] = "Блокировка сеанса", [PowerContract.Shutdown] = "Завершение работы", [PowerContract.Sleep] = "Спящий режим", [FeatureContract.Checklist] = "Список дел", [NotesContract.Type] = "Заметки", ["disk_usage"] = "Диски: свободное место", ["action_button"] = "Кнопка приложения", ["master_volume"] = "Громкость компьютера", ["application_volume"] = "Громкость приложения", ["audio_mixer"] = "Микшер звука", ["tablet_brightness"] = "Яркость планшета", ["microphone"] = "Микрофон", ["mute"] = "Выключение звука", ["cpu_monitor"] = "Загрузка процессора", ["gpu_monitor"] = "Загрузка видеокарты", ["ram_monitor"] = "Оперативная память", ["game_mode"] = "Игровой режим", ["monitoring"] = "Включение мониторинга", ["connection_status"] = "USB-подключение", ["clock"] = "Часы", ["label"] = "Текст", ["battery"] = "Заряд планшета", ["system_monitor"] = "Система: CPU / GPU / RAM", ["media_controls"] = "Плеер: музыка и кнопки" };
     public static string Display(string type) => Labels.GetValueOrDefault(type, type);
     public static string TypeFor(string display) => Widget.Types.FirstOrDefault(type => Display(type) == display) ?? display;
     public sealed record Choice(string Type) {
@@ -95,6 +95,7 @@ public sealed class WidgetProperties(Widget widget) : CustomTypeDescriptor {
         bool monitor = widget.Type.EndsWith("_monitor"), action = widget.Type == "action_button";
         bool Allowed(string name) => name switch {
             "Completed" => false,
+            "UseIndividualColors" => widget.Type is "audio_mixer" or "system_monitor",
             "Application" => widget.Type == "application_volume",
             "ActionId" or "BuiltinIcon" => action,
             "ShowUsage" => monitor,

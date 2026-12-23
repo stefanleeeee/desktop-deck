@@ -111,10 +111,10 @@ final class ScreenNavigator {
                         context,
                         screen.getString("name"),
                         16,
-                        id.equals(activeId) ? Color.rgb(192, 132, 252) : Color.GRAY);
+                        id.equals(activeId) ? DeckColors.tabAccent(screen) : Color.GRAY);
         tab.setGravity(Gravity.CENTER);
         GradientDrawable background = new GradientDrawable();
-        background.setColor(id.equals(activeId) ? Color.rgb(44, 32, 57) : Color.rgb(23, 23, 23));
+        background.setColor(id.equals(activeId) ? DeckColors.tabBackground(DeckColors.tabAccent(screen)) : Color.rgb(23, 23, 23));
         background.setCornerRadius(20);
         tab.setBackground(background);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, 40, 1);

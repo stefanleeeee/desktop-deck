@@ -26,7 +26,7 @@ internal sealed class AdvancedSettingsDialog : EditorDialog {
     }
     void AddField(PropertyDescriptor property) {
         object owner = (value as ICustomTypeDescriptor)?.GetPropertyOwner(property) ?? value;
-        if (property.Name == "Accent" && owner is Widget { Type: "audio_mixer" }) {
+        if (property.Name == "Accent" && owner is Widget { Type: "audio_mixer", UseIndividualColors: true }) {
             return;
         }
         object? current = property.GetValue(owner);

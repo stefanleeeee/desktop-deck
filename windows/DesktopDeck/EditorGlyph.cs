@@ -2,7 +2,7 @@ using System.Drawing.Drawing2D;
 
 namespace DesktopDeck;
 
-internal enum EditorSymbol { None, Layers, Undo, Redo, Settings, Plus, Tablet, Chip, Disks, Tasks, Mixer, Music, Apps, Chevron, Copy, Trash, Grid, Folder, Volume, Mic, Power, Moon, Search, Home, ArrowLeft, ArrowRight, Save, Palette }
+internal enum EditorSymbol { None, Layers, Undo, Redo, Settings, Plus, Tablet, Chip, Disks, Tasks, Mixer, Music, Apps, Chevron, Copy, Trash, Grid, Folder, Volume, Mic, Power, Moon, Search, Lock, Home, ArrowLeft, ArrowRight, Save, Palette }
 
 internal static class EditorGlyph {
     public static EditorSymbol ForWidget(string type) => type switch {
@@ -13,6 +13,7 @@ internal static class EditorGlyph {
         "media_controls" => EditorSymbol.Music,
         "master_volume" or "mute" => EditorSymbol.Volume,
         "microphone" => EditorSymbol.Mic,
+        PowerContract.Screenshot => EditorSymbol.Tablet, PowerContract.Restart => EditorSymbol.Redo, PowerContract.Lock => EditorSymbol.Lock,
         "shutdown" => EditorSymbol.Power,
         "sleep" => EditorSymbol.Moon,
         _ => EditorSymbol.Apps
@@ -31,6 +32,10 @@ internal static class EditorGlyph {
     }
     static void Shape(Graphics g, Pen p, EditorSymbol symbol) {
         switch (symbol) {
+            case EditorSymbol.Lock:
+                g.DrawRectangle(p, 4, 10, 16, 12);
+                g.DrawArc(p, 7, 1, 10, 16, 180, 180);
+                break;
             case EditorSymbol.Home:
                 g.DrawLines(p, new PointF[] { new(2, 11), new(12, 2), new(22, 11) });
                 g.DrawLines(p, new PointF[] { new(5, 9), new(5, 22), new(19, 22), new(19, 9) });

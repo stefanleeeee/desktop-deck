@@ -39,6 +39,18 @@ final class ControlIconPainter {
             canvas.drawArc(tile.rect, 0, 180, false, tile.p);
             canvas.drawLine(0, 11, 0, 15, tile.p);
             canvas.drawLine(-5, 15, 5, 15, tile.p);
+        } else if (PowerContract.SCREENSHOT.equals(tile.type)) {
+            canvas.drawRect(-14, -10, 14, 10, tile.p);
+            canvas.drawCircle(0, 0, 6, tile.p);
+        } else if (PowerContract.LOCK.equals(tile.type)) {
+            tile.rect.set(-7, -15, 7, 7);
+            canvas.drawArc(tile.rect, 180, 180, false, tile.p);
+            canvas.drawRect(-11, -4, 11, 14, tile.p);
+        } else if (PowerContract.RESTART.equals(tile.type)) {
+            tile.rect.set(-12, -12, 12, 12);
+            canvas.drawArc(tile.rect, -70, 290, false, tile.p);
+            canvas.drawLine(5, -15, 11, -10, tile.p);
+            canvas.drawLine(11, -10, 5, -6, tile.p);
         } else if (PowerContract.SHUTDOWN.equals(tile.type)) {
             tile.rect.set(-12, -12, 12, 12);
             canvas.drawArc(tile.rect, -55, 290, false, tile.p);

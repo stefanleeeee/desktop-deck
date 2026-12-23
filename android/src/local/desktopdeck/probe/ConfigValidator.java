@@ -34,6 +34,9 @@ final class ConfigValidator {
             if (!validId(id) || !screenIds.add(id) || s.getString("name").length() > 80)
                 throw new IOException("Invalid screen ID/name");
             if (id.equals(c.getString("defaultScreenId"))) found = true;
+            if (!s.optString(DeckColors.SCREEN_ACCENT, DeckColors.DEFAULT_TAB_ACCENT).matches("#[a-fA-F0-9]{6}")) {
+                throw new IOException("Invalid screen accent");
+            }
             int columns = s.getInt("columns"), rows = s.getInt("rows");
             if (columns < 1 || columns > 24 || rows < 1 || rows > 16)
                 throw new IOException("Invalid grid");

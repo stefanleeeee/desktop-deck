@@ -32,7 +32,7 @@ final class SystemMonitorPainter {
                                     (i == 2
                                             ? (total == null || total <= 0 ? 0 : v / total)
                                             : v / 100);
-            t.p.setColor(colors[i]);
+            t.p.setColor(t.individualColors ? colors[i] : t.accent);
             if (v != null)
                 c.drawArc(t.rect, -90, Math.max(0, Math.min(360, fraction * 360)), false, t.p);
             t.p.setStyle(Paint.Style.FILL);

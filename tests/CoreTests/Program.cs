@@ -34,6 +34,7 @@ if(args.Length==2&&args[0]=="--render-preview")
 }
 
 EditorThemeTests.Run();
+DeckColorCommandTests.Run();
 PowerButtonTests.Run();
 CompactActionTests.Run();
 FeatureTests.Run();

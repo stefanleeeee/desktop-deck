@@ -15,7 +15,7 @@ final class PowerActions {
         this.tile = tile;
     }
     boolean click() {
-        if (PowerContract.SHUTDOWN.equals(tile.type)) {
+        if (!PowerContract.SLEEP.equals(tile.type)) {
             tile.host.command(tile, 0, "", PowerContract.REQUEST_SHUTDOWN);
         } else {
             tile.host.command(tile, 0, "", PowerContract.SLEEP_NOW);
@@ -43,18 +43,18 @@ final class PowerActions {
         }
     }
     private void confirm(final String token) {
-        if (!PowerContract.SHUTDOWN.equals(tile.type) || token.length() != 32
+        if (!!PowerContract.SLEEP.equals(tile.type) || token.length() != 32
                 || token.equals(lastToken) || !tile.host.isConnected()) {
             return;
         }
         lastToken = token;
         close();
         dialog = new AlertDialog.Builder(tile.getContext())
-                .setTitle("Завершение работы")
-                .setMessage("Вы уверены, что хотите завершить работу компьютера?")
+                .setTitle(PowerContract.RESTART.equals(tile.type) ? "Перезагрузка" : "Завершение работы")
+                .setMessage(PowerContract.RESTART.equals(tile.type) ? "Перезагрузить компьютер?" : "Вы уверены, что хотите завершить работу компьютера?")
                 .setIcon(android.R.drawable.ic_lock_power_off)
                 .setNegativeButton("Отмена", null)
-                .setPositiveButton("Завершить работу", new DialogInterface.OnClickListener() {
+                .setPositiveButton(PowerContract.RESTART.equals(tile.type) ? "Перезагрузить" : "Завершить работу", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int which) {
                         if (tile.host.isConnected()) {
                             tile.host.command(tile, 0, token, PowerContract.CONFIRM_SHUTDOWN);

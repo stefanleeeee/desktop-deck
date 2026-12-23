@@ -17,7 +17,7 @@ internal static class ControlPreview {
                 Text(graphics, widget.Label, 17, Color.WhiteSmoke,
                     new(bounds.X + 6, bounds.Y + bounds.Height * .57f, bounds.Width - 12, bounds.Height * .23f));
             }
-            if (!PowerContract.IsPower(widget.Type)) {
+            if (widget.Type is PowerContract.Mute or PowerContract.Microphone) {
                 string status = values.GetValueOrDefault(key) is bool ? muted ? "MUTED" : "ON" : "N/A";
                 Text(graphics, status, 16, Color.FromArgb(153, 153, 153),
                     new(bounds.X + 6, bounds.Bottom - bounds.Height * .24f, bounds.Width - 12, bounds.Height * .22f));

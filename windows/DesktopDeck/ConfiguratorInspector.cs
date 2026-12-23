@@ -43,8 +43,9 @@ public sealed partial class Configurator {
         InspectorGeometry(widget, screen);
         InspectorSection("Оформление виджета");
         if (widget.Type == "audio_mixer") {
-            InspectorHint("Цвета полосок микшера назначаются приложениям автоматически.");
-        } else {
+            InspectorCheck("Использовать цвета приложений", widget.UseIndividualColors, value => { widget.UseIndividualColors = value; ShowSelection(); });
+        }
+        if (widget.Type != "audio_mixer" || !widget.UseIndividualColors) {
             InspectorAction("Цвет виджета…", ChooseColor, EditorSymbol.Palette);
         }
         InspectorAction("Все свойства…", () => ShowAdvanced(new WidgetProperties(widget)), EditorSymbol.Settings);
@@ -71,6 +72,7 @@ public sealed partial class Configurator {
         InspectorHint("Выбери виджет или добавь его слева. Тяни середину для перемещения, любой угол — для размера. Delete удаляет выбранный виджет.");
         InspectorSection("Сетка и порядок");
         InspectorAction("Плотность сетки…", () => ShowAdvanced(screen), EditorSymbol.Grid);
+        InspectorAction("Цвет вкладки на планшете…", () => ColorScreenTab(screen), EditorSymbol.Palette);
         InspectorAction(draft.DefaultScreenId == screen.Id ? "Открывается первым" : "Открывать первым", () => { draft.DefaultScreenId = screen.Id; Changed(); }, EditorSymbol.Home);
         InspectorAction("Создать копию экрана", DuplicateScreen, EditorSymbol.Copy);
         InspectorAction("Передвинуть раньше", () => MoveScreen(-1), EditorSymbol.ArrowLeft);

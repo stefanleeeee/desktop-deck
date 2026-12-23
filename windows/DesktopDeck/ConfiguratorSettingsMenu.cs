@@ -7,6 +7,7 @@ public sealed partial class Configurator {
             settingsMenu.Items.Add(text, null, (_, _) => Guard(action));
         }
         Item("Оформление и основной цвет…", ChooseEditorAppearance);
+        Item("Цвет всех виджетов и вкладок…", ColorAllWidgets);
         settingsMenu.Items.Add(new ToolStripSeparator());
         Item("Подключение и мониторинг…", ConnectionSettings);
         Item("Выбрать видеокарту…", ChooseGpu);

@@ -2,6 +2,9 @@ namespace DesktopDeck;
 
 internal static class WidgetDescriptions {
     public static string For(string type) => type switch {
+        PowerContract.Screenshot => "Сохраняет все мониторы отдельными PNG в Изображения / Desktop Deck / Screenshots. Без Ножниц и подтверждения.",
+        PowerContract.Restart => "Перезагружает компьютер после подтверждения на планшете.",
+        PowerContract.Lock => "Блокирует текущий сеанс, как Win+L.",
         PowerContract.Shutdown => "Завершить работу компьютера. На планшете потребуется отдельное подтверждение.",
         PowerContract.Sleep => "Перевести компьютер в спящий режим. Кнопка помещается в одну клетку.",
         NotesContract.Type => "Любой текст с компьютера. Сохраняет строки, длинный текст можно прокручивать.",

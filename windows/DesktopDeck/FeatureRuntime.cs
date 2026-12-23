@@ -24,9 +24,10 @@ public sealed partial class DeckRuntime {
         }
         return new Widget { Id = FeatureContract.ProfileHeader, Type = FeatureContract.ProfileHeader };
     }
+    readonly DesktopCommandHandler desktopCommands = new(new WindowsDesktopActions());
     readonly PowerCommandHandler powerCommands = new(new WindowsPowerActions());
     bool HandleFeature(Widget widget, JsonElement root, Dictionary<string, object?> ack) {
-        if (powerCommands.TryHandle(widget, root, ack)) {
+        if (desktopCommands.TryHandle(widget, root, ack) || powerCommands.TryHandle(widget, root, ack)) {
             return true;
         }
         string operation = root.TryGetProperty(FeatureContract.Operation, out var op) ? op.GetString() ?? "" : "";

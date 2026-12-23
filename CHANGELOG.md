@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0 Shared colors and desktop actions
+
+- Add profile-wide widget/tab colors, individual overrides and per-screen navigation accents.
+- Add mixer application-color checkbox; use one accent when disabled. Bulk color includes system rings.
+- Add compact screenshot, restart and lock widgets without modifying existing layouts. Screenshot saves one PNG per monitor under Pictures/Desktop Deck/Screenshots. Restart requires a one-use tablet confirmation; lock behaves like Win+L.
+- Keep Android 4.4 support and old-profile defaults. Update both clients before adding the new widgets.
+- Validation: Windows/Android builds, 12 protocol and 35 core checks plus focused fake-action/color checks. No real capture or power/lock action executed.
+
 ## 0.7.2 Themed editor dialogs
 
 - Rebuild the widget catalog with readable cropped examples, search, descriptions and themed add buttons.

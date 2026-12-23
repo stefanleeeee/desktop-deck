@@ -94,7 +94,7 @@ public sealed partial class PreviewPainter : IDisposable {
                     NotesPreview.Draw(g, b, w);
                 } else if (w.Type == "system_monitor") {
                     string[] keys = ["cpu", "gpu", "ramUsed"], labels = ["CPU", "GPU", "RAM"];
-                    Color[] colors = [Color.FromArgb(217, 70, 239), Color.FromArgb(103, 232, 249), Color.FromArgb(163, 230, 53)];
+                    Color[] colors = w.UseIndividualColors ? [Color.FromArgb(217, 70, 239), Color.FromArgb(103, 232, 249), Color.FromArgb(163, 230, 53)] : [accent, accent, accent];
                     float cell = b.Width / 3, diameter = Math.Min(cell - 18, b.Height - 65);
                     for (int i = 0; i < 3; i++) {
                         float cx = b.X + cell * (i + .5f), cy = b.Y + b.Height / 2;
@@ -224,8 +224,9 @@ public sealed partial class PreviewPainter : IDisposable {
                 float cell = 1248f / count;
                 var tab = new RectangleF(21 + index * cell, 746, cell - 10, 40);
                 bool active = config.Screens[index].Id == screen.Id;
-                Fill(g, tab, active ? Color.FromArgb(44, 32, 57) : Surface, 20);
-                Text(g, config.Screens[index].Name, 16, active ? Color.FromArgb(192, 132, 252) : Gray, tab);
+                Color tabAccent = ColorTranslator.FromHtml(config.Screens[index].Accent);
+                Fill(g, tab, active ? DeckColors.TabBackground(tabAccent) : Surface, 20);
+                Text(g, config.Screens[index].Name, 16, active ? tabAccent : Gray, tab);
             }
         } finally { g.Restore(state); }
     }
