@@ -31,6 +31,13 @@ internal sealed class PreviewViewport : Panel {
             ResizeRedraw = true;
             BackColor = Color.FromArgb(12, 13, 14);
         }
+        protected override void OnPaintBackground(PaintEventArgs e) {
+            e.Graphics.Clear(Parent?.BackColor ?? EditorPalette.Background);
+            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            using var shape = PreviewPainter.Round(new(1.5f, 1.5f, Width - 3, Height - 3), 24);
+            using var fill = new SolidBrush(BackColor);
+            e.Graphics.FillPath(fill, shape);
+        }
         protected override void OnPaint(PaintEventArgs e) {
             base.OnPaint(e);
             var g = e.Graphics;

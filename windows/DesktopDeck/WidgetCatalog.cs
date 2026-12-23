@@ -1,45 +1,37 @@
 namespace DesktopDeck;
 
-internal sealed class WidgetCatalog : Form {
+internal sealed class WidgetCatalog : EditorDialog {
     readonly Action<string> add;
-    public WidgetCatalog(Action<string> add) {
+    readonly FlowLayoutPanel cards = new() { Dock = DockStyle.Fill, AutoScroll = true, Padding = new(0, 8, 0, 0) };
+    readonly List<(string Type, Control Card)> entries = [];
+    public WidgetCatalog(Action<string> add, EditorPalette palette) : base(palette,
+        "Добавить виджет", "Выбери, что нужно. На карточке — пример виджета и короткое объяснение. Размер можно изменить после добавления.", new(940, 780)) {
         this.add = add;
-        Text = FeatureText.CatalogTitle;
-        Size = new Size(870, 740);
-        StartPosition = FormStartPosition.CenterParent;
-        BackColor = Color.FromArgb(19, 19, 19);
-        ForeColor = Color.WhiteSmoke;
-        var flow = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoScroll = true, Padding = new(12) };
-        Controls.Add(flow);
+        var search = new TextBox { PlaceholderText = "Найти виджет…", Font = Font };
+        var searchFrame = new EditorInputFrame(palette, search, 860, 42) { Dock = DockStyle.Top };
+        Body.Controls.Add(cards);
+        Body.Controls.Add(searchFrame);
         foreach (string type in Widget.Types) {
-            flow.Controls.Add(Card(type));
+            var card = Card(type);
+            entries.Add((type, card));
+            cards.Controls.Add(card);
         }
+        search.TextChanged += (_, _) => {
+            foreach (var entry in entries) {
+                entry.Card.Visible = WidgetNames.Display(entry.Type).Contains(search.Text, StringComparison.CurrentCultureIgnoreCase)
+                    || WidgetDescriptions.For(entry.Type).Contains(search.Text, StringComparison.CurrentCultureIgnoreCase);
+            }
+        };
+        AddFooter("Закрыть", Close);
     }
     Control Card(string type) {
-        var card = new Panel { Width = 250, Height = 245, Margin = new(8), BackColor = Color.FromArgb(34, 34, 34) };
-        var preview = new Panel { Dock = DockStyle.Top, Height = 130 };
-        var screen = new DeckScreen { Id = "sample", Name = "Пример" };
-        var widget = new Widget {
-            Id = "sample_widget", Type = type, Label = WidgetNames.Display(type),
-            ColumnSpan = 12, RowSpan = 8, Text = "Первое дело\nВторое дело", Completed = [0]
-        };
-        screen.Widgets.Add(widget);
-        var config = new DeckConfig { DefaultScreenId = screen.Id, Screens = [screen] };
-        preview.Paint += (_, args) => {
-            using var painter = new PreviewPainter();
-            painter.Draw(args.Graphics, new(0, 0, preview.Width, preview.Height), config, screen,
-                SampleValues(), true, null, false);
-        };
-        var title = new Label { Text = WidgetNames.Display(type), Dock = DockStyle.Top, Height = 25, TextAlign = ContentAlignment.MiddleCenter };
-        var description = new Label { Text = WidgetDescriptions.For(type), Dock = DockStyle.Fill, Padding = new(8, 4, 8, 0) };
-        var button = new Button { Text = FeatureText.AddWidget, Dock = DockStyle.Bottom, Height = 32, BackColor = Color.FromArgb(50, 50, 50), ForeColor = Color.WhiteSmoke, FlatStyle = FlatStyle.Flat };
-        button.Click += (_, _) => {
-            try {
-                add(type);
-                Close();
-            } catch (InvalidDataException error) {
-                MessageBox.Show(this, error.Message, FeatureText.NoSpace);
-            }
+        var card = new Panel { Width = 274, Height = 286, Margin = new(0, 0, 12, 12), BackColor = EditorPalette.Surface, Padding = new(12) };
+        var preview = new CatalogWidgetPreview(type) { Dock = DockStyle.Top, Height = 116 };
+        var title = new Label { Text = WidgetNames.Display(type), Dock = DockStyle.Top, Height = 44,
+            Font = new Font(Font, FontStyle.Bold), TextAlign = ContentAlignment.MiddleLeft };
+        var description = new Label { Text = WidgetDescriptions.For(type), Dock = DockStyle.Fill, ForeColor = EditorPalette.Muted };
+        var button = new EditorButton(Palette, "Добавить", () => Add(type)) {
+            Dock = DockStyle.Bottom, Height = 38, Symbol = EditorSymbol.Plus, Primary = true
         };
         card.Controls.Add(description);
         card.Controls.Add(title);
@@ -47,9 +39,12 @@ internal sealed class WidgetCatalog : Form {
         card.Controls.Add(button);
         return card;
     }
-    static Dictionary<string, object?> SampleValues() => new() {
-        ["cpu"] = 35d, ["gpu"] = 48d, ["ramUsed"] = 8d, ["ramTotal"] = 16d,
-        ["volume"] = 60d, ["mediaTitle"] = "Название трека", ["mediaArtist"] = "Исполнитель",
-        ["mediaPlaying"] = true, ["micMuted"] = false, ["gameMode"] = false
-    };
+    void Add(string type) {
+        try {
+            add(type);
+            Close();
+        } catch (InvalidDataException error) {
+            MessageBox.Show(this, error.Message, FeatureText.NoSpace);
+        }
+    }
 }

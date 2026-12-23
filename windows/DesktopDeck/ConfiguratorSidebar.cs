@@ -40,8 +40,6 @@ public sealed partial class Configurator {
         var actions = SidebarGroup(sidebar, "Действия", false);
         extraCatalog = actions;
         foreach (string type in Widget.Types.Where(type => !types.Contains(type))) { AddCatalogRow(actions, type); }
-        var allActions = new EditorButton(palette, "Команды кнопок…", EditActions) { Width = 206, Height = 38, Symbol = EditorSymbol.Settings };
-        actions.Controls.Add(allActions);
         var catalog = new EditorButton(palette, "Каталог с примерами…", AddWidget) { Width = 206, Height = 38, Margin = new(0, 12, 0, 8) };
         sidebar.Controls.Add(catalog);
         undoDelete = new EditorButton(palette, "Вернуть удалённый", UndoDelete) {

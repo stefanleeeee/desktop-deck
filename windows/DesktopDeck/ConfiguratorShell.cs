@@ -1,6 +1,8 @@
 namespace DesktopDeck;
 
 public sealed partial class Configurator {
+    public event Action<Color>? EditorAccentChanged;
+    public Color CurrentEditorAccent => palette.Accent;
     readonly EditorPalette palette = new();
     readonly FlowLayoutPanel screenTabs = new() { Dock = DockStyle.Fill, WrapContents = false, AutoScroll = true };
     readonly EditorInspectorHeading inspectorTitle = new() { Dock = DockStyle.Fill };
@@ -138,6 +140,7 @@ public sealed partial class Configurator {
         if (draft.Settings.EditorAccent != appliedEditorAccent) {
             appliedEditorAccent = draft.Settings.EditorAccent;
             palette.SetAccent(appliedEditorAccent);
+            EditorAccentChanged?.Invoke(palette.Accent);
             preview.SelectionAccent = palette.Accent;
             Invalidate(true);
         }

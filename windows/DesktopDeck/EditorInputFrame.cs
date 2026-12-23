@@ -21,6 +21,13 @@ internal sealed class EditorInputFrame : Panel {
         input.LostFocus += (_, _) => Invalidate();
         DoubleBuffered = true;
     }
+    protected override void OnPaintBackground(PaintEventArgs e) {
+        e.Graphics.Clear(Parent?.BackColor ?? EditorPalette.Background);
+        e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+        using var path = PreviewPainter.Round(new(.5f, .5f, Width - 1, Height - 1), 6);
+        using var fill = new SolidBrush(EditorPalette.Surface);
+        e.Graphics.FillPath(fill, path);
+    }
     protected override void OnPaint(PaintEventArgs e) {
         base.OnPaint(e);
         e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;

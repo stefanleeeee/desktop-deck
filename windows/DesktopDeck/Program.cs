@@ -4,6 +4,10 @@ static class Program {
     [STAThread]
     static void Main(string[] args) {
         ApplicationConfiguration.Initialize();
+        if (args.Length == 4 && args[0] == "--render-dialog") {
+            EditorDialogSnapshot.Render(args[1], args[2], args[3]);
+            return;
+        }
         if (args.Length == 5 && args[0] == "--render-editor") {
             EditorSnapshot.Render(args[1], args[2], int.Parse(args[3]), int.Parse(args[4]));
             return;
@@ -30,7 +34,8 @@ static class Program {
 sealed class DeckContext : ApplicationContext {
     readonly DeckRuntime runtime;
     readonly NotifyIcon tray;
-    readonly Icon icon;
+    Icon icon;
+    Color iconAccent;
     readonly Control dispatcher = new();
     readonly ToolStripMenuItem status = new("Ожидание USB");
     readonly ToolStripMenuItem game = new("Игровой режим") { CheckOnClick = false };
@@ -56,7 +61,8 @@ sealed class DeckContext : ApplicationContext {
         monitoring.Click += (_, _) => { runtime.Monitoring = !runtime.Monitoring; RefreshStatus(); };
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("Выход", null, (_, _) => ExitThread());
-        icon = CreateIcon();
+        iconAccent = ColorTranslator.FromHtml(runtime.Config.Settings.EditorAccent);
+        icon = EditorAppIcon.Create(iconAccent);
         tray = new NotifyIcon { Icon = icon, Text = "Desktop Deck", ContextMenuStrip = menu, Visible = true };
         tray.DoubleClick += (_, _) => OpenEditor();
         runtime.Changed += OnChanged;
@@ -71,6 +77,7 @@ sealed class DeckContext : ApplicationContext {
             } catch (InvalidOperationException) { }
     }
     void RefreshStatus() {
+        UpdateIcon(editor?.CurrentEditorAccent ?? ColorTranslator.FromHtml(runtime.Config.Settings.EditorAccent));
         status.Text = runtime.Status;
         game.Checked = runtime.GameMode;
         monitoring.Checked = runtime.Monitoring;
@@ -79,30 +86,29 @@ sealed class DeckContext : ApplicationContext {
     void OpenEditor() {
         if (editor == null || editor.IsDisposed) {
             editor = new Configurator(runtime) { Icon = icon };
-            editor.FormClosed += (_, _) => { editor.Dispose(); editor = null; };
+            editor.EditorAccentChanged += UpdateIcon;
+            editor.FormClosed += (_, _) => { editor.Dispose(); editor = null; RefreshStatus(); };
+            UpdateIcon(editor.CurrentEditorAccent);
         }
         editor.Show();
         editor.WindowState = FormWindowState.Normal;
         ShowWindow(editor.Handle, 5);
         editor.Activate();
     }
-    static Icon CreateIcon() {
-        using var bitmap = new Bitmap(32, 32);
-        using (var graphics = Graphics.FromImage(bitmap)) {
-            graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            using var pen = new Pen(Color.FromArgb(192, 132, 252), 2);
-            for (int row = 0; row < 2; row++)
-            for (int col = 0; col < 2; col++)
-                graphics.DrawRectangle(pen, 3 + col * 15, 3 + row * 15, 10, 10);
+    void UpdateIcon(Color accent) {
+        if (accent.ToArgb() == iconAccent.ToArgb()) {
+            return;
         }
-        var handle = bitmap.GetHicon();
-        try {
-            using var native = Icon.FromHandle(handle);
-            return (Icon)native.Clone();
-        } finally { DestroyIcon(handle); }
+        var old = icon;
+        iconAccent = accent;
+        icon = EditorAppIcon.Create(accent);
+        tray.Icon = icon;
+        if (editor != null) {
+            editor.Icon = icon;
+        }
+        old.Dispose();
     }
     [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool ShowWindow(IntPtr window, int command);
-    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool DestroyIcon(IntPtr icon);
     protected override void ExitThreadCore() {
         exiting = true;
         configureWait.Unregister(null);

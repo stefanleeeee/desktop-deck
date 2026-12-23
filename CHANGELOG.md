@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.2 Themed editor dialogs
+
+- Rebuild the widget catalog with readable cropped examples, search, descriptions and themed add buttons.
+- Explain independent profiles and separate switching, renaming and creation into clear controls.
+- Replace the advanced property table with labeled controls, staged edits, validation and Cancel without changes.
+- Remove the global button-command editor and its entry points; existing assigned actions remain intact.
+- Match tray/window icons to the editor accent and paint rounded input/tablet backgrounds without square corner artifacts.
+- Validation: Windows publish and hidden snapshots of catalog, profiles, grid and mixer settings. Android and widget rendering remain unchanged.
+
 ## 0.7.1 Configurator usability fixes
 
 - Resolve screen tabs by stable ID after profiles, Apply and history reloads instead of retaining obsolete screen objects.

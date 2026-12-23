@@ -18,7 +18,6 @@ public sealed partial class Configurator {
         Item("Отменить неприменённые изменения", Revert);
         settingsMenu.Items.Add(new ToolStripSeparator());
         Item("Вставить скопированный виджет", PasteWidget);
-        Item("Команды кнопок…", EditActions);
         Item("Собрать журналы", () => { runtime.CollectTabletLogs(); result.Text = "Журналы собраны в папке Desktop Deck / logs"; });
         settingsMenu.Items.Add(new ToolStripSeparator());
         var startup = new ToolStripMenuItem("Запускать вместе с Windows") { CheckOnClick = true };

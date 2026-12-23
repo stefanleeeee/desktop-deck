@@ -101,13 +101,12 @@ public sealed partial class Configurator : Form {
         dialog.ShowDialog(this);
     }
     void ShowAdvanced(object value) {
-        using var dialog = new Form { Text = "Дополнительные настройки", Width = 650, Height = 640, StartPosition = FormStartPosition.CenterParent };
-        var grid = new PropertyGrid { Dock = DockStyle.Fill, SelectedObject = value, ToolbarVisible = false };
-        grid.PropertyValueChanged += (_, _) => { Changed(); preview.Invalidate(); };
-        dialog.Controls.Add(grid);
-        ApplyTheme(dialog);
-        dialog.ShowDialog(this);
-        ShowSelection();
+        using var dialog = new AdvancedSettingsDialog(value, palette, draft.Validate);
+        if (dialog.ShowDialog(this) == DialogResult.OK) {
+            Changed();
+            ShowSelection();
+            preview.Invalidate();
+        }
     }
     bool ResizeTo(int width, int height) {
         if (Screen == null || Selected == null)

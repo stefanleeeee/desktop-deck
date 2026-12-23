@@ -84,7 +84,7 @@ public sealed partial class Configurator {
                 dirty = false;
             }
             var manager = await Task.Run(() => runtime.Profiles);
-            using var dialog = new ProfilesDialog(runtime);
+            using var dialog = new ProfilesDialog(runtime, palette);
             ApplyTheme(dialog);
             dialog.ShowDialog(this);
             draft = runtime.Config.Clone();
@@ -105,7 +105,7 @@ public sealed partial class Configurator {
                 widget.Text = "Первое дело\nВторое дело";
             }
             Place(widget);
-        });
+        }, palette);
         ApplyTheme(dialog);
         dialog.ShowDialog(this);
     }

@@ -85,7 +85,6 @@ public sealed partial class Configurator {
         InspectorAction("Управлять профилями…", ManageProfiles, EditorSymbol.Layers);
         InspectorAction("Сохранить без применения", SaveDraft, EditorSymbol.Save);
         InspectorHint("Черновик сохраняется на компьютере. «Применить» отправляет изменения на планшет.");
-        InspectorAction("Команды кнопок…", EditActions, EditorSymbol.Settings);
     }
     void InspectorGeometry(Widget widget, DeckScreen screen) {
         var title = new EditorButton(palette, (geometryExpanded ? "▾  " : "▸  ") + "Размер и положение", () => { geometryExpanded = !geometryExpanded; ShowSelection(); }) {
