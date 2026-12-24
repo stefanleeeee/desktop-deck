@@ -153,7 +153,8 @@ public sealed partial class PreviewPainter : IDisposable {
                     g.DrawEllipse(track, ring);
                     double fraction = value.HasValue ? (w.Type == "ram_monitor" ? (total is > 0 ? value.Value / total.Value : 0) : value.Value / 100) : 0;
                     if (value.HasValue && fraction > 0) {
-                        using var active = new Pen(accent, track.Width) { StartCap = LineCap.Round, EndCap = LineCap.Round };
+                        Color ringColor = w.UseMonitorPalette ? MonitorColors.For(w.Type) : accent;
+                        using var active = new Pen(ringColor, track.Width) { StartCap = LineCap.Round, EndCap = LineCap.Round };
                         g.DrawArc(active, ring, -90, (float)Math.Clamp(fraction * 360, 0, 360));
                     }
                     string main = w.Type == "ram_monitor" ? Format(value, 1) : (value.HasValue ? Format(value) + "%" : "N/A");
@@ -174,7 +175,7 @@ public sealed partial class PreviewPainter : IDisposable {
                     if (volume is > 0) {
                         bar.Y = bottom - (bottom - top) * (float)Math.Clamp(volume.Value / 100, 0, 1);
                         bar.Height = bottom - bar.Y;
-                        Fill(g, bar, Color.FromArgb(212, 212, 212), sw / 2);
+                        Fill(g, bar, accent, sw / 2);
                     }
                     Text(g, w.Type == "tablet_brightness" ? "☀" : "VOL", Math.Min(16, b.Width * .18f), White, new(b.X, b.Y + b.Height * .87f, b.Width, b.Height * .13f));
                 } else if (w.Type == "clock")

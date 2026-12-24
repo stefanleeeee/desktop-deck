@@ -33,7 +33,7 @@ final class ResourceMonitorPainter {
                                 (t.type.equals("ram_monitor")
                                         ? (total == null || total == 0 ? 0 : value / total)
                                         : value / 100);
-        t.p.setColor(t.accent);
+        t.p.setColor(t.monitorPalette ? MonitorColors.forType(t.type) : t.accent);
         if (value != null)
             c.drawArc(t.rect, -90, Math.max(0, Math.min(360, fraction * 360)), false, t.p);
         t.p.setStyle(Paint.Style.FILL);

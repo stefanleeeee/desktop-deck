@@ -35,9 +35,8 @@ internal static class ControlIconPainter {
                 graphics.DrawLine(pen, 0, -15, 0, -2);
             } else if (type == PowerContract.Sleep) {
                 using var moon = new GraphicsPath();
-                moon.AddBezier(5, -13, -13, -12, -15, 12, 2, 13);
-                moon.AddBezier(2, 13, 9, 13, 14, 9, 14, 4);
-                moon.AddBezier(14, 4, -1, 6, -3, -4, 5, -13);
+                moon.AddArc(-13, -13, 26, 26, -67.38f, -225.24f);
+                moon.AddArc(-3, -13, 26, 26, 112.62f, 134.76f);
                 moon.CloseFigure();
                 graphics.DrawPath(pen, moon);
             }

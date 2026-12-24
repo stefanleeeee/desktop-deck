@@ -21,7 +21,7 @@ final class Tile extends View {
     final ControlState control;
     final String id, type, label, application, builtin;
     final int col, row, cw, rh, accent;
-    final boolean slider, showUsage, showTemperature, showFrequency, showLabel, individualColors;
+    final boolean slider, showUsage, showTemperature, showFrequency, showLabel, individualColors, monitorPalette;
     final Bitmap icon;
     String lastFingerprint = "";
     final MixerState mixer = new MixerState();
@@ -91,6 +91,7 @@ final class Tile extends View {
         showFrequency = w.optBoolean("showFrequency", true);
         showLabel = w.optBoolean("showLabel", true);
         individualColors = w.optBoolean(DeckColors.INDIVIDUAL_COLORS, true);
+        monitorPalette = w.optBoolean(DeckColors.MONITOR_PALETTE, false);
         col = w.getInt("column");
         row = w.getInt("row");
         cw = w.getInt("columnSpan");

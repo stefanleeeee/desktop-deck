@@ -7,6 +7,7 @@ public sealed partial class DeckScreen {
 }
 public sealed partial class Widget {
     public bool UseIndividualColors { get; set; } = true;
+    public bool UseMonitorPalette { get; set; }
 }
 public static class DeckColors {
     public const string DefaultTabAccent = "#C084FC";
@@ -20,6 +21,7 @@ public static class DeckColors {
             foreach (var widget in screen.Widgets) {
                 widget.Accent = color;
                 widget.UseIndividualColors = false;
+                widget.UseMonitorPalette = false;
             }
         }
     }

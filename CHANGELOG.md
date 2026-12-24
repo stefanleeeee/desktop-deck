@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.1 Widget color and sleep icon fixes
+
+- Volume/application-volume/brightness slider fills now use the widget accent in Windows preview and Android.
+- Expose standard CPU/GPU/RAM palette checkboxes for single-ring and combined monitors. Single monitors keep saved custom colors by default; selecting a custom color or bulk color disables their standard palette.
+- Replace the sleep crescent with matching circular arcs on Windows and Android.
+- Windows and Android builds checked. No release published, compatibility expansion, screenshot changes or live power/audio actions.
+
 ## 0.8.0 Shared colors and desktop actions
 
 - Add profile-wide widget/tab colors, individual overrides and per-screen navigation accents.

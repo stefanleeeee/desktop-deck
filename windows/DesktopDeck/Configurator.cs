@@ -248,6 +248,7 @@ public sealed partial class Configurator : Form {
         if (dialog.ShowDialog(this) == DialogResult.OK) {
             Selected.Accent = $"#{dialog.Color.R:X2}{dialog.Color.G:X2}{dialog.Color.B:X2}";
             Selected.UseIndividualColors = false;
+            Selected.UseMonitorPalette = false;
             Changed();
             properties.Refresh();
             preview.Invalidate();

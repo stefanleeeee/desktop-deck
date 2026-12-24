@@ -42,7 +42,7 @@ final class VerticalSliderPainter {
         t.p.setColor(Color.rgb(42, 42, 42));
         t.rect.set(w / 2 - sw / 2, top, w / 2 + sw / 2, bottom);
         c.drawRoundRect(t.rect, sw / 2, sw / 2, t.p);
-        t.p.setColor(Color.rgb(212, 212, 212));
+        t.p.setColor(t.accent);
         t.rect.top = bottom - (bottom - top) * amount / 100;
         c.drawRoundRect(t.rect, sw / 2, sw / 2, t.p);
         t.text(

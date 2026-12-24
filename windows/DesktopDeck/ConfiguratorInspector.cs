@@ -45,6 +45,12 @@ public sealed partial class Configurator {
         if (widget.Type == "audio_mixer") {
             InspectorCheck("Использовать цвета приложений", widget.UseIndividualColors, value => { widget.UseIndividualColors = value; ShowSelection(); });
         }
+        if (widget.Type == "system_monitor") {
+            InspectorCheck("Стандартные цвета CPU / GPU / RAM", widget.UseIndividualColors, value => widget.UseIndividualColors = value);
+        }
+        if (widget.Type is "cpu_monitor" or "gpu_monitor" or "ram_monitor") {
+            InspectorCheck("Стандартные цвета CPU / GPU / RAM", widget.UseMonitorPalette, value => widget.UseMonitorPalette = value);
+        }
         if (widget.Type != "audio_mixer" || !widget.UseIndividualColors) {
             InspectorAction("Цвет виджета…", ChooseColor, EditorSymbol.Palette);
         }

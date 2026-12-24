@@ -57,10 +57,10 @@ final class ControlIconPainter {
             canvas.drawLine(0, -15, 0, -2, tile.p);
         } else {
             Path moon = new Path();
-            moon.moveTo(5, -13);
-            moon.cubicTo(-13, -12, -15, 12, 2, 13);
-            moon.cubicTo(9, 13, 14, 9, 14, 4);
-            moon.cubicTo(-1, 6, -3, -4, 5, -13);
+            tile.rect.set(-13, -13, 13, 13);
+            moon.addArc(tile.rect, -67.38f, -225.24f);
+            tile.rect.set(-3, -13, 23, 13);
+            moon.arcTo(tile.rect, 112.62f, 134.76f);
             moon.close();
             canvas.drawPath(moon, tile.p);
         }

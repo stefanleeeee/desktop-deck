@@ -96,6 +96,7 @@ public sealed class WidgetProperties(Widget widget) : CustomTypeDescriptor {
         bool Allowed(string name) => name switch {
             "Completed" => false,
             "UseIndividualColors" => widget.Type is "audio_mixer" or "system_monitor",
+            "UseMonitorPalette" => widget.Type is "cpu_monitor" or "gpu_monitor" or "ram_monitor",
             "Application" => widget.Type == "application_volume",
             "ActionId" or "BuiltinIcon" => action,
             "ShowUsage" => monitor,
