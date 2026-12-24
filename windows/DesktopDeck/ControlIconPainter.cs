@@ -35,8 +35,8 @@ internal static class ControlIconPainter {
                 graphics.DrawLine(pen, 0, -15, 0, -2);
             } else if (type == PowerContract.Sleep) {
                 using var moon = new GraphicsPath();
-                moon.AddArc(-13, -13, 26, 26, -67.38f, -225.24f);
-                moon.AddArc(-3, -13, 26, 26, 112.62f, 134.76f);
+                moon.AddArc(-14, -14, 28, 28, -117.36f, -215.28f);
+                moon.AddArc(-8, -20, 28, 28, 62.64f, 144.72f);
                 moon.CloseFigure();
                 var bounds = moon.GetBounds();
                 using var center = new Matrix();

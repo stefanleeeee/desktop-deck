@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.3 Reference-shaped crescent
+
+- Match the sleep icon reference: tilted crescent with upper-right cutout and centered visible contour. Both builds and hidden catalog image checked.
+
 ## 0.8.2 Sleep icon alignment
 
 - Center the crescent path itself within its circular button on Windows and Android. Builds and hidden catalog image checked.
