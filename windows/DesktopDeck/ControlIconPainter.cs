@@ -38,6 +38,10 @@ internal static class ControlIconPainter {
                 moon.AddArc(-13, -13, 26, 26, -67.38f, -225.24f);
                 moon.AddArc(-3, -13, 26, 26, 112.62f, 134.76f);
                 moon.CloseFigure();
+                var bounds = moon.GetBounds();
+                using var center = new Matrix();
+                center.Translate(-(bounds.Left + bounds.Right) / 2, -(bounds.Top + bounds.Bottom) / 2);
+                moon.Transform(center);
                 graphics.DrawPath(pen, moon);
             }
             if (muted) {

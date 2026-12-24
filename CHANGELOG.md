@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2 Sleep icon alignment
+
+- Center the crescent path itself within its circular button on Windows and Android. Builds and hidden catalog image checked.
+
 ## 0.8.1 Widget color and sleep icon fixes
 
 - Volume/application-volume/brightness slider fills now use the widget accent in Windows preview and Android.

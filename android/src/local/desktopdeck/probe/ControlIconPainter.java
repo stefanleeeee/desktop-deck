@@ -62,6 +62,8 @@ final class ControlIconPainter {
             tile.rect.set(-3, -13, 23, 13);
             moon.arcTo(tile.rect, 112.62f, 134.76f);
             moon.close();
+            moon.computeBounds(tile.rect, true);
+            moon.offset(-tile.rect.centerX(), -tile.rect.centerY());
             canvas.drawPath(moon, tile.p);
         }
     }
