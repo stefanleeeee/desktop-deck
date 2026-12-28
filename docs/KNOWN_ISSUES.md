@@ -1,11 +1,14 @@
-# Known issues and fixes
+# Known limitations — 0.8.4
 
-## Empty volume mixer — fixed in Windows 0.4.1
+- **Verified hardware:** Samsung SM-T530, Android 4.4.2, USB/ADB. Android 15/17 and every vendor firmware are not claimed as tested. Minimum API19 does not guarantee every later device. Modern Android may restrict boot/background startup; open the Android app manually if needed.
+- **Windows:** x64, minimum build19041. Use a currently supported Windows version. ARM64/x86 native builds and macOS/Linux hosts are not provided. Windows artifacts are not Authenticode-signed.
+- **Wi-Fi:** raw local TCP, no authentication or encryption. Only use a trusted private network. Do not forward the port to the Internet. Network/firewall isolation can prevent connection. No discovery or Internet relay.
+- **USB:** requires a data cable, USB debugging authorization and sometimes an OEM Windows driver. ADB is downloaded separately; the app cannot approve debugging for you. USB/UART/Wi-Fi are alternative transports, not simultaneous multi-device control.
+- **Monitoring:** CPU/GPU temperature may display N/A. GPU counters depend on driver/adapter selection. CPU Utility and Task Manager sampling may differ. No FPS/resource-use guarantee is made.
+- **Media:** the player must publish a Windows media session. Application mixer entries require an audio session. Audio endpoints/sessions can disappear when applications close or outputs change.
+- **Screenshot:** saves local PNGs of the Windows desktop, one per monitor. Secure/protected desktops and DRM-protected content may be unavailable or black. It does not upload images. Release0.8.4 fixes the missing Android click dispatch for screenshot/lock buttons; earlier versions could display these buttons without sending the command.
+- **Power:** shutdown/restart require a short-lived tablet confirmation. Sleep depends on the Windows power configuration. No power action was executed by the agent for release testing.
+- **UART:** protocol/code exist, but physical ESP/CH firmware integration is unverified. A bare USB-UART bridge is not sufficient.
+- **Updates:** profiles are portable `data/<Windows username>` beside the EXE. Installer and portable folders are separate; copy/export profiles explicitly when switching. APK signing keys must match to update over an existing app.
 
-The first public preview could show only master volume although Windows had active audio sessions. The cause was a COM runtime-callable-wrapper identity conflict: endpoint monitoring and session enumeration declared the same MMDeviceEnumerator coclass as different managed classes. When both were alive, a typed coclass activation threw InvalidCastException (0x80004002). The runtime caught the error and sent an empty session list, misleading the tablet into showing the no-applications message.
-
-0.4.1 activates the COM object through a shared factory and queries the required interface without casting it to either duplicate coclass. Both declarations were removed. A regression check holds the master endpoint and multiple session clients simultaneously, including session suspension/rebinding. Transition-only diagnostics now retain the session error/category instead of hiding it entirely.
-
-The fix was confirmed on the physical tablet: Discord, NVIDIA, World of Tanks and system sounds appeared together with their icons. Playback volume and mute were not changed for this verification. Actual touch control remains user-tested; this confirmation does not claim exhaustive mixer coverage.
-
-Update the Windows component to 0.4.1. Android 0.4.0 is compatible and does not need an update for this fix. Physical UART hardware remains unverified.
+Report model, exact OS/app versions, connection mode, steps and a short reviewed log to GitHub Issues. Do not upload personal profiles or unreviewed screenshots. Old0.4.1 mixer COM-discovery notes are historical, not the current installation instructions.

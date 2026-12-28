@@ -2,10 +2,10 @@ using System.Drawing.Imaging;
 
 namespace DesktopDeck;
 
-public sealed class WindowsDesktopActions : IDesktopActions {
+public sealed class WindowsDesktopActions(string? screenshotDirectory = null) : IDesktopActions {
     public void Screenshot() {
-        string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
-            "Desktop Deck", "Screenshots", DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss-fff") + "_" + Guid.NewGuid().ToString("N")[..6]);
+        string root = screenshotDirectory ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Desktop Deck", "Screenshots");
+        string folder = Path.Combine(root, DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss-fff") + "_" + Guid.NewGuid().ToString("N")[..6]);
         Directory.CreateDirectory(folder);
         int index = 0;
         foreach (var screen in System.Windows.Forms.Screen.AllScreens) {

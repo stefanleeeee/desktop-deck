@@ -1,6 +1,12 @@
 using DesktopDeck;
 using System.Text.Json;
 
+if (args.Length == 2 && args[0] == "--screenshot-smoke") {
+    new WindowsDesktopActions(args[1]).Screenshot();
+    Console.WriteLine("Screenshot saved to the explicitly provided local test folder; no upload.");
+    return;
+}
+
 if (args.Contains("--output-check")) {
     using var monitor = new CoreAudio.Monitor();
     monitor.Read();

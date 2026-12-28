@@ -26,7 +26,9 @@ static class Program {
         }
         if (args.Contains("--quit"))
             return;
-        using var context = new DeckContext(ProfileLocation.Open(), args.Contains("--configure"), args.Contains("--game-mode"));
+        var store = ProfileLocation.Open();
+        bool firstRun = !File.Exists(store.PathFor("config.json"));
+        using var context = new DeckContext(store, firstRun || args.Contains("--configure"), args.Contains("--game-mode"));
         Application.Run(context);
     }
 }

@@ -51,3 +51,11 @@ Windows EOF/transport-aborted messages do not identify the Android cause. The sy
 ```
 
 The helper creates one temporary adb forward, requests the existing diagnostics protocol, saves at most18K characters under .tools/diagnostics and removes only its own forward. It does not send configuration or audio commands. Review the output before sharing it. This diagnostic helper is not proof of Android15 compatibility and does not claim to fix a disconnect by itself.
+
+## Release 0.8.4 packaging
+
+Maintainers use `scripts/package-release.ps1 -Version 0.8.4 -OutputDirectory <fresh-directory> -Iscc <path-to-ISCC.exe>`. It builds self-contained win-x64, the signed APK, portable ZIP, per-user Inno Setup installer and SHA256SUMS.txt. Inno Setup is obtained separately from its official downloads; no compiler/toolchain is bundled with the app. Use the retained private Android signing key for update-compatible APKs. Build and publish scripts never read the working installation's personal data.
+
+The Windows package also includes the APK and a USB installation helper. ADB is downloaded separately by the user from Google. The helper uses only `adb devices`, `install -r` and an explicit Activity launch; no reverse, server resets or Wi-Fi ADB. It configures a new Windows profile only when none exists. Existing profiles are preserved and connection parameters are shown instead.
+
+Installer defaults to `%LOCALAPPDATA%/Programs/DesktopDeck`, no admin rights; existing application mutex blocks upgrades until the tray app exits. It tracks application files only: runtime-created `data` remains on update/uninstall. Portable and installer copies do not automatically share profiles. Installer smoke tests must use an isolated directory, `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=`, and never launch a user's desktop/configurator.

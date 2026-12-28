@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.4 Ready-to-install public release
+
+- Fix Android screenshot/lock button taps that were drawn but never dispatched to Windows; add a plain-JVM regression test for direct button dispatch and power-confirmation exclusions.
+- Open the Windows editor on first launch; add a per-user installer, self-contained portable ZIP and bundled APK/USB helper. ADB remains an official separate download. Preserve personal data during updates/uninstall.
+- Refresh English/Russian README, installation, compatibility and known-limitations documentation for the current UI/features. Android4.4.2/SM-T530 is the verified device; no Android15/17 verification is claimed.
+- Add a static Windows executable icon matching the current stacked logo. Runtime theme icons still follow the chosen accent.
+- Screenshot testing can explicitly target an isolated local folder; no screenshots or user profiles are part of release assets.
+
 ## 0.8.3 Reference-shaped crescent
 
 - Match the sleep icon reference: tilted crescent with upper-right cutout and centered visible contour. Both builds and hidden catalog image checked.

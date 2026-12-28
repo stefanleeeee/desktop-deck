@@ -287,11 +287,9 @@ final class Tile extends View {
         if (power != null) {
             return power.click();
         }
-        if (type.equals("action_button")
-                || type.equals("microphone")
-                || type.equals("game_mode")
-                || type.equals("mute")
-                || type.equals("monitoring")) host.command(this, 0);
+        if (TileCommands.shouldSend(type)) {
+            host.command(this, 0);
+        }
         return true;
     }
 }

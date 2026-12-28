@@ -24,3 +24,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Android tests failed' }
 if ($LASTEXITCODE -ne 0) { throw 'Compact Android test compile failed' }
 & "$jdkBin\java.exe" -cp $androidTests local.desktopdeck.probe.CompactButtonsTests
 if ($LASTEXITCODE -ne 0) { throw 'Compact Android tests failed' }
+
+& "$jdkBin\javac.exe" -d $androidTests android/src/local/desktopdeck/probe/PowerContract.java android/src/local/desktopdeck/probe/TileCommands.java android/test/local/desktopdeck/probe/TileCommandsTests.java
+if ($LASTEXITCODE -ne 0) { throw 'Android tap test compile failed' }
+& "$jdkBin\java.exe" -cp $androidTests local.desktopdeck.probe.TileCommandsTests
+if ($LASTEXITCODE -ne 0) { throw 'Android tap tests failed' }

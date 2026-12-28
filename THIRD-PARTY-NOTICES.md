@@ -10,3 +10,5 @@ Desktop Deck's own source is MIT licensed. Other components remain under their u
 - ADB is not included in releases; download Android Platform Tools from Google.
 
 Application icons extracted on a user's computer belong to their respective owners and are not bundled as an icon pack. The README daily-use screenshot shows the maintainer's own layout and telemetry at capture, published with explicit permission. The older generated preview uses fixture values. Windows release archives include runtime license/notice files in their licenses directory.
+
+Windows installers are built with Inno Setup (Jordan Russell, Martijn Laan and contributors); the compiler is not bundled with Desktop Deck. Upstream license/source: https://github.com/jrsoftware/issrc/blob/main/license.txt . Runtime license and notice files are included under licenses/.
